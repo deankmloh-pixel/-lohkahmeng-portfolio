@@ -103,6 +103,10 @@
           <div class="row">
             <input type="email" name="email" id="email" placeholder="you@email.com" required autocomplete="email">
           </div>
+          <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">
+            <label for="website">Leave this field empty</label>
+            <input type="text" name="website" id="website" tabindex="-1" autocomplete="off">
+          </div>
           <button type="submit" id="btn">Notify me of new apps</button>
           <div class="err" id="err"></div>
         </form>
@@ -117,8 +121,8 @@
 
       <div class="success" id="successView">
         <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#3fbf87" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>
-        <h2>You're on the list.</h2>
-        <p>Thank you — watch your inbox. The next time AEGIS ships an app, you'll be among the first to know.</p>
+        <h2>Almost there &mdash; check your inbox.</h2>
+        <p>We've sent you a short email. Press <b>"Yes, confirm my subscription"</b> in it and you're on the list. (Can't see it? Check your spam or promotions folder.)</p>
       </div>
     </div>
   </main>
@@ -140,7 +144,7 @@
         if(!re.test(addr)){ err.textContent='Please enter a valid email address.'; email.focus(); return; }
         btn.disabled=true; btn.textContent='Subscribing…';
         fetch('/api/subscribe',{method:'POST',headers:{'content-type':'application/json'},
-          body:JSON.stringify({email:addr,name:(name.value||'').trim()})})
+          body:JSON.stringify({email:addr,name:(name.value||'').trim(),website:(document.getElementById('website').value||'')})})
           .then(function(r){return r.json().catch(function(){return {ok:r.ok};});})
           .then(function(d){
             if(d&&d.ok){ formView.style.display='none'; successView.style.display='block'; }

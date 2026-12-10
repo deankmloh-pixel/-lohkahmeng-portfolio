@@ -18,7 +18,7 @@ export async function onRequestPost(context) {
 
     // Pull all subscribers
     const { results } = await env.DB.prepare(
-      "SELECT name, email FROM subscribers ORDER BY created_at"
+      "SELECT name, email FROM subscribers WHERE COALESCE(status, 'confirmed') = 'confirmed' ORDER BY created_at"  // Rev2 10 Dec 2026: confirmed readers only (double opt-in)
     ).all();
 
     if (!results || results.length === 0)
@@ -35,13 +35,14 @@ export async function onRequestPost(context) {
     const BATCH = 50;
     let sent = 0;
     for (let i = 0; i < results.length; i += BATCH) {
-      const slice = results.slice(i, i + BATCH).map(s => ({
-        from:     FROM,
-        to:       [s.email],
-        subject,
-        html,
-        reply_to: "aegisloh@aegishumanai.com"
-      }));
+      const part  = results.slice(i, i + BATCH);
+      const slice = [];
+      for (const s of part) {                      // Rev2: every email carries its own unsubscribe link + one-click headers
+        const unsub = "https://aegishumanai.com/api/unsubscribe?e=" + encodeURIComponent(s.email) + "&t=" + await tok(s.email, env.BROADCAST_SECRET || "");
+        slice.push({ from: FROM, to: [s.email], subject, html: html.replace("__UNSUB__", unsub),
+          headers: { "List-Unsubscribe": "<" + unsub + ">", "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
+          reply_to: "aegisloh@aegishumanai.com" });
+      }
       await fetch("https://api.resend.com/emails/batch", {
         method:  "POST",
         headers: {
@@ -70,6 +71,8 @@ export async function onRequestOptions() {
 }
 
 // -- helpers ------------------------------------------------------------------
+
+async function tok(email, secret){ const h=await crypto.subtle.digest("SHA-256", new TextEncoder().encode(email+":"+secret)); return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join("").slice(0,24); }
 
 function escHtml(s) {
   return String(s)
@@ -106,7 +109,8 @@ function emailShell(heading, bodyHtml, btnText, btnUrl) {
   <div style="color:#c9a24b;font-size:13px;font-style:italic;margin-bottom:8px">AEGIS &mdash; AI augments judgment, it does not replace it.</div>
   <div style="color:#93a4b4;font-size:12px;line-height:1.6">
     Questions? <a href="mailto:aegisloh@aegishumanai.com" style="color:#5a9fd4">aegisloh@aegishumanai.com</a><br>
-    <a href="https://aegishumanai.com" style="color:#5a9fd4">aegishumanai.com</a>
+    <a href="https://aegishumanai.com" style="color:#5a9fd4">aegishumanai.com</a><br>
+    You can leave anytime &middot; <a href="__UNSUB__" style="color:#93a4b4">Unsubscribe</a>
   </div>
 </td></tr>
 </table></td></tr></table>`;

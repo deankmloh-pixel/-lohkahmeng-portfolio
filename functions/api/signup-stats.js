@@ -12,7 +12,7 @@ export async function onRequestPost(context) {
       return json({ ok: false, error: "database not configured" }, 500);
 
     const subs = await safeAll(env.DB,
-      "SELECT name, email, source, created_at FROM subscribers ORDER BY created_at");
+      "SELECT name, email, source, created_at, status, confirmed_at FROM subscribers ORDER BY created_at");
     const testers = await safeAll(env.DB,
       "SELECT name, email, app, created_at FROM testers ORDER BY created_at");
 
