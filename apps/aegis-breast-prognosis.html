@@ -35,7 +35,8 @@ body{display:flex;flex-direction:column;min-height:100vh;}
 .case-card.selected.zone-mid{border-color:var(--mi);background:var(--mbg);}
 .case-card.selected.zone-low{border-color:var(--lo);background:var(--lbg);}
 .case-card.selected.zone-ref{border-color:var(--rf);background:var(--rbg);}
-.card-icon{width:54px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.5rem;background:#0f1f3d;}
+.card-icon{width:54px;flex-shrink:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.6rem;font-weight:700;letter-spacing:.06em;line-height:1.25;color:#7fd3c7;background:#0f1f3d;}
+.card-icon.clin{color:#9fb3c8;}
 .card-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;}
 .card-body{flex:1;padding:6px 10px;min-width:0;}
 .card-case{font-size:.58rem;font-weight:600;color:var(--txd);text-transform:uppercase;letter-spacing:.06em;}
@@ -118,7 +119,7 @@ details.how td{border:1px solid var(--bd);padding:5px 8px;vertical-align:top;}
   <div><div class="brand-name">AEGIS™ DIAGNOSTIC AUGMENTING SYSTEMS · Breast Cancer Prognosis · aegishumanai.com</div>
   <div class="brand-sub">Breast Cancer Prognosis · 5-year recurrence risk · AEGIS AI ensemble</div></div>
   <div class="tb-nav"><a href="../project-30-breast-cancer-prognosis.html">← Case study</a><a href="../index.html#work">All systems</a>
-  <span class="tb-badge">WEB LIVE v0.1 · Desktop App v0.5 · DEMO</span></div>
+  <span class="tb-badge">WEB LIVE v0.2 · Desktop App v0.5 · DEMO</span></div>
 </div>
 <div class="hic"><strong>Human in command.</strong> The AI gives a colour for the chance that a breast cancer comes back within 5 years; a qualified clinician makes every decision. This is a research demonstration on public research data &mdash; not a diagnosis and not a medical device.</div>
 <div class="main">
@@ -127,7 +128,7 @@ details.how td{border:1px solid var(--bd);padding:5px 8px;vertical-align:top;}
     <div class="lp-sub">10 samples · every colour, with and without a gene test · click one, then press Read</div></div>
     <div class="cards" id="cards">
       <div class="case-card zone-high" id="card-0" onclick="selectCase(0)">
-        <div class="card-icon">🧬</div>
+        <div class="card-icon">GENE<br>TEST</div>
         <div class="card-body">
           <div class="card-case">Sample 1</div>
           <div class="card-title">67-year-old, Normal-like</div>
@@ -136,7 +137,7 @@ details.how td{border:1px solid var(--bd);padding:5px 8px;vertical-align:top;}
         </div>
       </div>
       <div class="case-card zone-high" id="card-1" onclick="selectCase(1)">
-        <div class="card-icon">🧬</div>
+        <div class="card-icon">GENE<br>TEST</div>
         <div class="card-body">
           <div class="card-case">Sample 2</div>
           <div class="card-title">47-year-old, Luminal A</div>
@@ -145,7 +146,7 @@ details.how td{border:1px solid var(--bd);padding:5px 8px;vertical-align:top;}
         </div>
       </div>
       <div class="case-card zone-high" id="card-2" onclick="selectCase(2)">
-        <div class="card-icon">🧬</div>
+        <div class="card-icon">GENE<br>TEST</div>
         <div class="card-body">
           <div class="card-case">Sample 3</div>
           <div class="card-title">53-year-old, Luminal A</div>
@@ -154,7 +155,7 @@ details.how td{border:1px solid var(--bd);padding:5px 8px;vertical-align:top;}
         </div>
       </div>
       <div class="case-card zone-low" id="card-3" onclick="selectCase(3)">
-        <div class="card-icon">🧬</div>
+        <div class="card-icon">GENE<br>TEST</div>
         <div class="card-body">
           <div class="card-case">Sample 4</div>
           <div class="card-title">61-year-old, Luminal A</div>
@@ -163,7 +164,7 @@ details.how td{border:1px solid var(--bd);padding:5px 8px;vertical-align:top;}
         </div>
       </div>
       <div class="case-card zone-high" id="card-4" onclick="selectCase(4)">
-        <div class="card-icon">🧬</div>
+        <div class="card-icon">GENE<br>TEST</div>
         <div class="card-body">
           <div class="card-case">Sample 5</div>
           <div class="card-title">51-year-old, Luminal A</div>
@@ -172,7 +173,7 @@ details.how td{border:1px solid var(--bd);padding:5px 8px;vertical-align:top;}
         </div>
       </div>
       <div class="case-card zone-mid" id="card-5" onclick="selectCase(5)">
-        <div class="card-icon">📋</div>
+        <div class="card-icon clin">CLINICAL<br>ONLY</div>
         <div class="card-body">
           <div class="card-case">Sample 6</div>
           <div class="card-title">55-year-old, HER2-enriched</div>
@@ -181,7 +182,7 @@ details.how td{border:1px solid var(--bd);padding:5px 8px;vertical-align:top;}
         </div>
       </div>
       <div class="case-card zone-high" id="card-6" onclick="selectCase(6)">
-        <div class="card-icon">📋</div>
+        <div class="card-icon clin">CLINICAL<br>ONLY</div>
         <div class="card-body">
           <div class="card-case">Sample 7</div>
           <div class="card-title">70-year-old, Basal-like</div>
@@ -190,7 +191,7 @@ details.how td{border:1px solid var(--bd);padding:5px 8px;vertical-align:top;}
         </div>
       </div>
       <div class="case-card zone-mid" id="card-7" onclick="selectCase(7)">
-        <div class="card-icon">📋</div>
+        <div class="card-icon clin">CLINICAL<br>ONLY</div>
         <div class="card-body">
           <div class="card-case">Sample 8</div>
           <div class="card-title">41-year-old, Claudin-low</div>
@@ -199,7 +200,7 @@ details.how td{border:1px solid var(--bd);padding:5px 8px;vertical-align:top;}
         </div>
       </div>
       <div class="case-card zone-low" id="card-8" onclick="selectCase(8)">
-        <div class="card-icon">📋</div>
+        <div class="card-icon clin">CLINICAL<br>ONLY</div>
         <div class="card-body">
           <div class="card-case">Sample 9</div>
           <div class="card-title">48-year-old, Claudin-low</div>
@@ -208,7 +209,7 @@ details.how td{border:1px solid var(--bd);padding:5px 8px;vertical-align:top;}
         </div>
       </div>
       <div class="case-card zone-high" id="card-9" onclick="selectCase(9)">
-        <div class="card-icon">📋</div>
+        <div class="card-icon clin">CLINICAL<br>ONLY</div>
         <div class="card-body">
           <div class="card-case">Sample 10</div>
           <div class="card-title">64-year-old, Luminal A</div>
@@ -280,7 +281,7 @@ details.how td{border:1px solid var(--bd);padding:5px 8px;vertical-align:top;}
   </div>
 </div>
 <script>
-const CASES=[{"id": 0, "title": "67-year-old, Normal-like", "short": "ER positive · nodes 0 · with gene test", "zone": "HIGH", "genes": true, "details": [["Age at diagnosis", "67"], ["Positive lymph nodes", "0"], ["Nottingham Prognostic Index", "3.14"], ["Tumour cellularity", "High"], ["ER status", "Positive"], ["HER2 copy number", "Neutral"], ["Menopausal state", "Postmenopausal"], ["Subtype (PAM50)", "Normal-like"], ["Histology", "Ductal (NST)"], ["Breast surgery", "Mastectomy"], ["Chemotherapy / hormone / radiotherapy", "No / No / No"], ["Gene-signature scores", "entered (13 scores)"]], "remarks": ["GREEN is never given: no group of patients could be shown to stay under 5% recurrence"], "reading": "B"}, {"id": 1, "title": "47-year-old, Luminal A", "short": "ER positive · nodes 0 · with gene test", "zone": "HIGH", "genes": true, "details": [["Age at diagnosis", "47"], ["Positive lymph nodes", "0"], ["Nottingham Prognostic Index", "4.05"], ["Tumour cellularity", "Moderate"], ["ER status", "Positive"], ["HER2 copy number", "Neutral"], ["Menopausal state", "Premenopausal"], ["Subtype (PAM50)", "Luminal A"], ["Histology", "Mixed"], ["Breast surgery", "Breast conserving"], ["Chemotherapy / hormone / radiotherapy", "No / No / Yes"], ["Gene-signature scores", "entered (13 scores)"]], "remarks": ["GREEN is never given: no group of patients could be shown to stay under 5% recurrence"], "reading": "B"}, {"id": 2, "title": "53-year-old, Luminal A", "short": "ER positive · nodes 0 · with gene test", "zone": "HIGH", "genes": true, "details": [["Age at diagnosis", "53"], ["Positive lymph nodes", "0"], ["Nottingham Prognostic Index", "3.06"], ["Tumour cellularity", "High"], ["ER status", "Positive"], ["HER2 copy number", "Gain"], ["Menopausal state", "Postmenopausal"], ["Subtype (PAM50)", "Luminal A"], ["Histology", "Ductal (NST)"], ["Breast surgery", "Breast conserving"], ["Chemotherapy / hormone / radiotherapy", "No / Yes / Yes"], ["Gene-signature scores", "entered (13 scores)"]], "remarks": ["GREEN is never given: no group of patients could be shown to stay under 5% recurrence"], "reading": "B"}, {"id": 3, "title": "61-year-old, Luminal A", "short": "ER positive · nodes 7 · with gene test", "zone": "LOW", "genes": true, "details": [["Age at diagnosis", "61"], ["Positive lymph nodes", "7"], ["Nottingham Prognostic Index", "6.1"], ["Tumour cellularity", "High"], ["ER status", "Positive"], ["HER2 copy number", "Neutral"], ["Menopausal state", "Postmenopausal"], ["Subtype (PAM50)", "Luminal A"], ["Histology", "Mixed"], ["Breast surgery", "Mastectomy"], ["Chemotherapy / hormone / radiotherapy", "Yes / Yes / Yes"], ["Gene-signature scores", "entered (13 scores)"]], "remarks": ["GREEN is never given: no group of patients could be shown to stay under 5% recurrence"], "reading": "B"}, {"id": 4, "title": "51-year-old, Luminal A", "short": "ER positive · nodes 0 · with gene test", "zone": "HIGH", "genes": true, "details": [["Age at diagnosis", "51"], ["Positive lymph nodes", "0"], ["Nottingham Prognostic Index", "3.04"], ["Tumour cellularity", "High"], ["ER status", "Positive"], ["HER2 copy number", "Neutral"], ["Menopausal state", "Postmenopausal"], ["Subtype (PAM50)", "Luminal A"], ["Histology", "Ductal (NST)"], ["Breast surgery", "Mastectomy"], ["Chemotherapy / hormone / radiotherapy", "No / No / No"], ["Gene-signature scores", "entered (13 scores)"]], "remarks": ["GREEN is never given: no group of patients could be shown to stay under 5% recurrence"], "reading": "B"}, {"id": 5, "title": "55-year-old, HER2-enriched", "short": "ER positive · nodes 0 · clinical details only", "zone": "MID", "genes": false, "details": [["Age at diagnosis", "55"], ["Positive lymph nodes", "0"], ["Nottingham Prognostic Index", "4.052"], ["Tumour cellularity", "High"], ["ER status", "Positive"], ["HER2 copy number", "Neutral"], ["Menopausal state", "Postmenopausal"], ["Subtype (PAM50)", "HER2-enriched"], ["Histology", "Ductal (NST)"], ["Breast surgery", "Mastectomy"], ["Chemotherapy / hormone / radiotherapy", "No / Yes / No"], ["Gene-signature scores", "not entered"]], "remarks": ["GREEN is never given: no group of patients could be shown to stay under 5% recurrence", "clinical reading only (no gene-signature scores entered)"], "reading": "A"}, {"id": 6, "title": "70-year-old, Basal-like", "short": "ER positive · nodes 0 · clinical details only", "zone": "HIGH", "genes": false, "details": [["Age at diagnosis", "70"], ["Positive lymph nodes", "0"], ["Nottingham Prognostic Index", "3.04"], ["Tumour cellularity", "High"], ["ER status", "Positive"], ["HER2 copy number", "Neutral"], ["Menopausal state", "Postmenopausal"], ["Subtype (PAM50)", "Basal-like"], ["Histology", "Ductal (NST)"], ["Breast surgery", "Mastectomy"], ["Chemotherapy / hormone / radiotherapy", "No / Yes / No"], ["Gene-signature scores", "not entered"]], "remarks": ["GREEN is never given: no group of patients could be shown to stay under 5% recurrence", "clinical reading only (no gene-signature scores entered)"], "reading": "A"}, {"id": 7, "title": "41-year-old, Claudin-low", "short": "ER negative · nodes 0 · clinical details only", "zone": "MID", "genes": false, "details": [["Age at diagnosis", "41"], ["Positive lymph nodes", "0"], ["Nottingham Prognostic Index", "4.02"], ["Tumour cellularity", "Low"], ["ER status", "Negative"], ["HER2 copy number", "Gain"], ["Menopausal state", "Premenopausal"], ["Subtype (PAM50)", "Claudin-low"], ["Histology", "Ductal (NST)"], ["Breast surgery", "Mastectomy"], ["Chemotherapy / hormone / radiotherapy", "Yes / Yes / No"], ["Gene-signature scores", "not entered"]], "remarks": ["GREEN is never given: no group of patients could be shown to stay under 5% recurrence", "clinical reading only (no gene-signature scores entered)"], "reading": "A"}, {"id": 8, "title": "48-year-old, Claudin-low", "short": "ER positive · nodes 14 · clinical details only", "zone": "LOW", "genes": false, "details": [["Age at diagnosis", "48"], ["Positive lymph nodes", "14"], ["Nottingham Prognostic Index", "5.056"], ["Tumour cellularity", "High"], ["ER status", "Positive"], ["HER2 copy number", "Neutral"], ["Menopausal state", "Premenopausal"], ["Subtype (PAM50)", "Claudin-low"], ["Histology", "Ductal (NST)"], ["Breast surgery", "Breast conserving"], ["Chemotherapy / hormone / radiotherapy", "No / No / No"], ["Gene-signature scores", "not entered"]], "remarks": ["GREEN is never given: no group of patients could be shown to stay under 5% recurrence", "clinical reading only (no gene-signature scores entered)"], "reading": "A"}, {"id": 9, "title": "64-year-old, Luminal A", "short": "ER positive · nodes 1 · clinical details only", "zone": "HIGH", "genes": false, "details": [["Age at diagnosis", "64"], ["Positive lymph nodes", "1"], ["Nottingham Prognostic Index", "4.032"], ["Tumour cellularity", "High"], ["ER status", "Positive"], ["HER2 copy number", "Loss"], ["Menopausal state", "Postmenopausal"], ["Subtype (PAM50)", "Luminal A"], ["Histology", "Ductal (NST)"], ["Breast surgery", "Mastectomy"], ["Chemotherapy / hormone / radiotherapy", "No / Yes / No"], ["Gene-signature scores", "not entered"]], "remarks": ["GREEN is never given: no group of patients could be shown to stay under 5% recurrence", "clinical reading only (no gene-signature scores entered)"], "reading": "A"}];
+const CASES=[{"id": 0, "title": "67-year-old, Normal-like", "short": "ER positive · nodes 0 · with gene test", "zone": "HIGH", "genes": true, "details": [["Age at diagnosis", "67"], ["Positive lymph nodes", "0"], ["Nottingham Prognostic Index", "3.14"], ["Tumour cellularity", "High"], ["ER status", "Positive"], ["HER2 copy number", "Neutral"], ["Menopausal state", "Postmenopausal"], ["Subtype (PAM50)", "Normal-like"], ["Histology", "Ductal (NST)"], ["Breast surgery", "Mastectomy"], ["Chemotherapy / hormone / radiotherapy", "No / No / No"], ["Gene-signature scores", "entered (13 scores)"]], "remarks": ["GREEN is never given: no group of patients could be proved safe enough"], "reading": "B"}, {"id": 1, "title": "47-year-old, Luminal A", "short": "ER positive · nodes 0 · with gene test", "zone": "HIGH", "genes": true, "details": [["Age at diagnosis", "47"], ["Positive lymph nodes", "0"], ["Nottingham Prognostic Index", "4.05"], ["Tumour cellularity", "Moderate"], ["ER status", "Positive"], ["HER2 copy number", "Neutral"], ["Menopausal state", "Premenopausal"], ["Subtype (PAM50)", "Luminal A"], ["Histology", "Mixed"], ["Breast surgery", "Breast conserving"], ["Chemotherapy / hormone / radiotherapy", "No / No / Yes"], ["Gene-signature scores", "entered (13 scores)"]], "remarks": ["GREEN is never given: no group of patients could be proved safe enough"], "reading": "B"}, {"id": 2, "title": "53-year-old, Luminal A", "short": "ER positive · nodes 0 · with gene test", "zone": "HIGH", "genes": true, "details": [["Age at diagnosis", "53"], ["Positive lymph nodes", "0"], ["Nottingham Prognostic Index", "3.06"], ["Tumour cellularity", "High"], ["ER status", "Positive"], ["HER2 copy number", "Gain"], ["Menopausal state", "Postmenopausal"], ["Subtype (PAM50)", "Luminal A"], ["Histology", "Ductal (NST)"], ["Breast surgery", "Breast conserving"], ["Chemotherapy / hormone / radiotherapy", "No / Yes / Yes"], ["Gene-signature scores", "entered (13 scores)"]], "remarks": ["GREEN is never given: no group of patients could be proved safe enough"], "reading": "B"}, {"id": 3, "title": "61-year-old, Luminal A", "short": "ER positive · nodes 7 · with gene test", "zone": "LOW", "genes": true, "details": [["Age at diagnosis", "61"], ["Positive lymph nodes", "7"], ["Nottingham Prognostic Index", "6.1"], ["Tumour cellularity", "High"], ["ER status", "Positive"], ["HER2 copy number", "Neutral"], ["Menopausal state", "Postmenopausal"], ["Subtype (PAM50)", "Luminal A"], ["Histology", "Mixed"], ["Breast surgery", "Mastectomy"], ["Chemotherapy / hormone / radiotherapy", "Yes / Yes / Yes"], ["Gene-signature scores", "entered (13 scores)"]], "remarks": ["GREEN is never given: no group of patients could be proved safe enough"], "reading": "B"}, {"id": 4, "title": "51-year-old, Luminal A", "short": "ER positive · nodes 0 · with gene test", "zone": "HIGH", "genes": true, "details": [["Age at diagnosis", "51"], ["Positive lymph nodes", "0"], ["Nottingham Prognostic Index", "3.04"], ["Tumour cellularity", "High"], ["ER status", "Positive"], ["HER2 copy number", "Neutral"], ["Menopausal state", "Postmenopausal"], ["Subtype (PAM50)", "Luminal A"], ["Histology", "Ductal (NST)"], ["Breast surgery", "Mastectomy"], ["Chemotherapy / hormone / radiotherapy", "No / No / No"], ["Gene-signature scores", "entered (13 scores)"]], "remarks": ["GREEN is never given: no group of patients could be proved safe enough"], "reading": "B"}, {"id": 5, "title": "55-year-old, HER2-enriched", "short": "ER positive · nodes 0 · clinical details only", "zone": "MID", "genes": false, "details": [["Age at diagnosis", "55"], ["Positive lymph nodes", "0"], ["Nottingham Prognostic Index", "4.052"], ["Tumour cellularity", "High"], ["ER status", "Positive"], ["HER2 copy number", "Neutral"], ["Menopausal state", "Postmenopausal"], ["Subtype (PAM50)", "HER2-enriched"], ["Histology", "Ductal (NST)"], ["Breast surgery", "Mastectomy"], ["Chemotherapy / hormone / radiotherapy", "No / Yes / No"], ["Gene-signature scores", "not entered"]], "remarks": ["GREEN is never given: no group of patients could be proved safe enough", "clinical reading only (no gene-signature scores entered)"], "reading": "A"}, {"id": 6, "title": "70-year-old, Basal-like", "short": "ER positive · nodes 0 · clinical details only", "zone": "HIGH", "genes": false, "details": [["Age at diagnosis", "70"], ["Positive lymph nodes", "0"], ["Nottingham Prognostic Index", "3.04"], ["Tumour cellularity", "High"], ["ER status", "Positive"], ["HER2 copy number", "Neutral"], ["Menopausal state", "Postmenopausal"], ["Subtype (PAM50)", "Basal-like"], ["Histology", "Ductal (NST)"], ["Breast surgery", "Mastectomy"], ["Chemotherapy / hormone / radiotherapy", "No / Yes / No"], ["Gene-signature scores", "not entered"]], "remarks": ["GREEN is never given: no group of patients could be proved safe enough", "clinical reading only (no gene-signature scores entered)"], "reading": "A"}, {"id": 7, "title": "41-year-old, Claudin-low", "short": "ER negative · nodes 0 · clinical details only", "zone": "MID", "genes": false, "details": [["Age at diagnosis", "41"], ["Positive lymph nodes", "0"], ["Nottingham Prognostic Index", "4.02"], ["Tumour cellularity", "Low"], ["ER status", "Negative"], ["HER2 copy number", "Gain"], ["Menopausal state", "Premenopausal"], ["Subtype (PAM50)", "Claudin-low"], ["Histology", "Ductal (NST)"], ["Breast surgery", "Mastectomy"], ["Chemotherapy / hormone / radiotherapy", "Yes / Yes / No"], ["Gene-signature scores", "not entered"]], "remarks": ["GREEN is never given: no group of patients could be proved safe enough", "clinical reading only (no gene-signature scores entered)"], "reading": "A"}, {"id": 8, "title": "48-year-old, Claudin-low", "short": "ER positive · nodes 14 · clinical details only", "zone": "LOW", "genes": false, "details": [["Age at diagnosis", "48"], ["Positive lymph nodes", "14"], ["Nottingham Prognostic Index", "5.056"], ["Tumour cellularity", "High"], ["ER status", "Positive"], ["HER2 copy number", "Neutral"], ["Menopausal state", "Premenopausal"], ["Subtype (PAM50)", "Claudin-low"], ["Histology", "Ductal (NST)"], ["Breast surgery", "Breast conserving"], ["Chemotherapy / hormone / radiotherapy", "No / No / No"], ["Gene-signature scores", "not entered"]], "remarks": ["GREEN is never given: no group of patients could be proved safe enough", "clinical reading only (no gene-signature scores entered)"], "reading": "A"}, {"id": 9, "title": "64-year-old, Luminal A", "short": "ER positive · nodes 1 · clinical details only", "zone": "HIGH", "genes": false, "details": [["Age at diagnosis", "64"], ["Positive lymph nodes", "1"], ["Nottingham Prognostic Index", "4.032"], ["Tumour cellularity", "High"], ["ER status", "Positive"], ["HER2 copy number", "Loss"], ["Menopausal state", "Postmenopausal"], ["Subtype (PAM50)", "Luminal A"], ["Histology", "Ductal (NST)"], ["Breast surgery", "Mastectomy"], ["Chemotherapy / hormone / radiotherapy", "No / Yes / No"], ["Gene-signature scores", "not entered"]], "remarks": ["GREEN is never given: no group of patients could be proved safe enough", "clinical reading only (no gene-signature scores entered)"], "reading": "A"}];
 const ZCSS={HIGH:'high',MID:'mid',LOW:'low'};
 const ZTITLE={"HIGH": "YELLOW — Lower risk of recurrence", "MID": "ORANGE — Middle risk of recurrence", "LOW": "RED — High risk of recurrence"};
 const ZRISK={"HIGH": "about 1 in 8 patients like this had a recurrence within 5 years", "MID": "about 1 in 4 patients like this had a recurrence within 5 years", "LOW": "about 6 in 10 patients like this had a recurrence within 5 years"};
@@ -325,7 +326,12 @@ function sendCase(){const n=document.getElementById('user-name').value.trim(),m=
   if(nd===''||!(parseFloat(nd)>=0&&parseFloat(nd)<=60)){er.textContent='Please enter the number of positive lymph nodes (0 to 60).';return;}
   if(!document.getElementById('f-er').value){er.textContent='Please choose the ER status.';return;}
   if(!document.getElementById('consent').checked){er.textContent='Please tick the consent box.';return;}
-  document.getElementById('replyToField').value=m; document.getElementById('case-form').submit();}
+  document.getElementById('replyToField').value=m; const sb=document.getElementById('send-btn'), fm=document.getElementById('case-form'); sb.disabled=true; sb.textContent='Sending…'; er.style.color='#7fd3c7'; er.textContent='Sending your case - please wait a few seconds.';
+  fetch(fm.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{'Accept':'application/json'},body:new FormData(fm)})
+   .then(function(r){return r.json();})
+   .then(function(j){ if(j&&(j.success===true||j.success==='true')){ location.href=location.pathname+'?submitted=1'; }
+     else { sb.disabled=false; sb.textContent='▶ Send'; er.style.color=''; er.textContent='Sorry, the case could not be sent ('+((j&&j.message)||'mail service busy')+'). Please try again in a minute.'; } })
+   .catch(function(){ fm.submit(); });}
 (function(){if(new URLSearchParams(location.search).get('submitted')==='1'){window.addEventListener('DOMContentLoaded',function(){
   const p=document.getElementById('proc');p.innerHTML='<div style="background:#161b22;border:1px solid #21262d;border-radius:12px;padding:30px 34px;max-width:420px;text-align:center;"><div style="font-size:2rem;margin-bottom:10px;">📨</div><div style="font-size:1rem;font-weight:700;color:#3ba8a0;margin-bottom:8px;">Submission received</div><div style="font-size:.84rem;color:#8b949e;margin-bottom:16px;">Thank you. The case details have reached the AEGIS team. Dr Loh will read them with the AEGIS Desktop App and reply by email.</div><button onclick="var p=document.getElementById(\'proc\');p.classList.remove(\'active\');history.replaceState(null,\'\',location.pathname);location.reload();" style="padding:8px 26px;background:#2E8B84;color:#fff;border:none;border-radius:6px;font-weight:700;cursor:pointer;">Close</button></div>';p.classList.add('active');});}})();
 </script>
