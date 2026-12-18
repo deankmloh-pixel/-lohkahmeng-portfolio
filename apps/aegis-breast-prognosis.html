@@ -119,7 +119,7 @@ details.how td{border:1px solid var(--bd);padding:5px 8px;vertical-align:top;}
   <div><div class="brand-name">AEGIS™ DIAGNOSTIC AUGMENTING SYSTEMS · Breast Cancer Prognosis · aegishumanai.com</div>
   <div class="brand-sub">Breast Cancer Prognosis · 5-year recurrence risk · AEGIS AI ensemble</div></div>
   <div class="tb-nav"><a href="../project-30-breast-cancer-prognosis.html">← Case study</a><a href="../index.html#work">All systems</a>
-  <span class="tb-badge">WEB LIVE v0.4 · Desktop App v0.5 · DEMO</span></div>
+  <span class="tb-badge">WEB LIVE v0.5 · Desktop App v0.5 · DEMO</span></div>
 </div>
 <div class="hic"><strong>Human in command.</strong> The AI gives a colour for the chance that a breast cancer comes back within 5 years; a qualified clinician makes every decision. This is a research demonstration on public research data &mdash; not a diagnosis and not a medical device.</div>
 <div class="main">
@@ -327,11 +327,20 @@ function sendCase(){const n=document.getElementById('user-name').value.trim(),m=
   if(!document.getElementById('f-er').value){er.textContent='Please choose the ER status.';return;}
   if(!document.getElementById('consent').checked){er.textContent='Please tick the consent box.';return;}
   document.getElementById('replyToField').value=m; const sb=document.getElementById('send-btn'), fm=document.getElementById('case-form'); sb.disabled=true; sb.textContent='Sending…'; er.style.color='#7fd3c7'; er.textContent='Sending your case - please wait a few seconds.';
-  fetch(fm.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{'Accept':'application/json'},body:new FormData(fm)})
-   .then(function(r){return r.json();})
-   .then(function(j){ if(j&&(j.success===true||j.success==='true')){ location.href=location.pathname+'?submitted=1'; }
-     else { sb.disabled=false; sb.textContent='▶ Send'; er.style.color=''; er.textContent='Sorry, the case could not be sent ('+((j&&j.message)||'mail service busy')+'). Please try again in a minute.'; } })
-   .catch(function(){ fm.submit(); });}
+  const fd=new FormData(fm), d=new Date(), z=function(x){return String(x).padStart(2,'0');};
+  const ref='P30-'+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'-'+z(d.getHours())+z(d.getMinutes())+z(d.getSeconds())+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+  fd.append('case_reference',ref);
+  const url=fm.action.replace('formsubmit.co/','formsubmit.co/ajax/'), TRIES=3;
+  const fail=function(msg){ sb.disabled=false; sb.textContent='▶ Send'; er.style.color=''; er.textContent='Sorry, the case could not be sent ('+(msg||'mail service busy')+'). Please try again in a few minutes.'; };
+  const attempt=function(k){
+    fetch(url,{method:'POST',headers:{'Accept':'application/json'},body:fd})
+     .then(function(r){return r.json();})
+     .then(function(j){ if(j&&(j.success===true||j.success==='true')){ location.href=location.pathname+'?submitted=1'; }
+       else if(k<TRIES){ er.textContent='The mail service is slow - still sending, please wait (try '+(k+1)+' of '+TRIES+').'; setTimeout(function(){attempt(k+1);},6000); }
+       else { fail(j&&j.message); } })
+     .catch(function(){ if(k<TRIES){ er.textContent='The mail service is slow - still sending, please wait (try '+(k+1)+' of '+TRIES+').'; setTimeout(function(){attempt(k+1);},6000); } else { fail(); } });
+  };
+  attempt(1);}
 (function(){if(new URLSearchParams(location.search).get('submitted')==='1'){window.addEventListener('DOMContentLoaded',function(){
   const p=document.getElementById('proc');p.innerHTML='<div style="background:#161b22;border:1px solid #21262d;border-radius:12px;padding:30px 34px;max-width:420px;text-align:center;"><div style="width:56px;height:56px;margin:0 auto 12px;border-radius:50%;background:#16A34A;display:flex;align-items:center;justify-content:center;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div style="font-size:1rem;font-weight:700;color:#3ba8a0;margin-bottom:8px;">Submission received</div><div style="font-size:.84rem;color:#8b949e;margin-bottom:16px;">Thank you. The case details have reached the AEGIS team. Dr Loh will read them with the AEGIS Desktop App and reply by email.</div><button onclick="var p=document.getElementById(\'proc\');p.classList.remove(\'active\');history.replaceState(null,\'\',location.pathname);location.reload();" style="padding:8px 26px;background:#2E8B84;color:#fff;border:none;border-radius:6px;font-weight:700;cursor:pointer;">Close</button></div>';p.classList.add('active');});}})();
 </script>
