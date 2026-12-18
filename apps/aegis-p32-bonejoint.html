@@ -14,7 +14,7 @@
 html,body{height:100%;font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--tx);}
 body{display:flex;flex-direction:column;min-height:100vh;}
 .topbar{background:#0f1f3d;border-bottom:2px solid #c9a24b;display:flex;align-items:center;gap:12px;padding:8px 18px;flex-wrap:wrap;}
-.topbar img{height:30px;}
+.topbar img{height:72px;width:auto;flex-shrink:0;}
 .brand-name{font-size:.86rem;font-weight:800;letter-spacing:.06em;color:#fff;}
 .brand-sub{font-size:.66rem;color:#c9d4e3;}
 .tb-nav{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:.72rem;}
@@ -110,11 +110,11 @@ details.how td{border:1px solid var(--bd);padding:5px 8px;vertical-align:top;}
 </head>
 <body>
 <div class="topbar">
-  <img src="../assets/logo-mark-nav.png" alt="Aegis™ logo">
+  <img src="../assets/p32/AEGIS_logo_transparent_dark_TM_h144.png" alt="AEGIS™ logo - We Define The Market">
   <div><div class="brand-name">AEGIS™ DIAGNOSTIC AUGMENTING SYSTEMS · Bone &amp; Joint X-ray · aegishumanai.com</div>
   <div class="brand-sub">Bone &amp; Joint X-ray · Knee osteoarthritis triage · AEGIS AI ensemble</div></div>
   <div class="tb-nav"><a href="../project-32-bone-joint-xray.html">← Case study</a><a href="../index.html#work">All systems</a>
-  <span class="tb-badge">WEB LIVE v0.1 · Desktop App Rev11 · DEMO</span></div>
+  <span class="tb-badge">WEB LIVE v0.2 · Desktop App Rev11 · DEMO</span></div>
 </div>
 <div class="hic"><strong>Human in command.</strong> The AI gives a colour and a grade; a qualified clinician makes every decision. This is a research demonstration on public research films &mdash; not a diagnosis and not a medical device.</div>
 <div class="main">
@@ -321,7 +321,22 @@ function sendFilm(){const n=document.getElementById('user-name').value.trim(),m=
   if(!n){er.textContent='Please enter your name.';return;}
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){er.textContent='Please enter a valid email.';return;}
   if(!picked){er.textContent='Please choose a JPG or PNG file.';return;}
-  document.getElementById('replyToField').value=m; document.getElementById('p32-form').submit();}
+  document.getElementById('replyToField').value=m;
+  // v0.2 (18 Dec 2026, Leader 18:20 FormSubmit 500 fix as P30): send in the background, show our own confirmation; plain POST only as the last fallback
+  const sb=document.getElementById('send-btn'), fm=document.getElementById('p32-form'); sb.disabled=true; sb.textContent='Sending…'; er.style.color='#7fd3c7'; er.textContent='Sending your film - please wait a few seconds.';
+  const fd=new FormData(fm), d=new Date(), z=function(x){return String(x).padStart(2,'0');};
+  const ref='BJX-'+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'-'+z(d.getHours())+z(d.getMinutes())+z(d.getSeconds())+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+  fd.append('case_reference',ref);
+  const url=fm.action.replace('formsubmit.co/','formsubmit.co/ajax/'), TRIES=3;
+  const attempt=function(k){
+    fetch(url,{method:'POST',headers:{'Accept':'application/json'},body:fd})
+     .then(function(r){return r.json();})
+     .then(function(j){ if(j&&(j.success===true||j.success==='true')){ location.href=location.pathname+'?submitted=1'; }
+       else if(k<TRIES){ er.textContent='The mail service is slow - still sending, please wait (try '+(k+1)+' of '+TRIES+').'; setTimeout(function(){attempt(k+1);},6000); }
+       else { fm.submit(); } })
+     .catch(function(){ if(k<TRIES){ er.textContent='The mail service is slow - still sending, please wait (try '+(k+1)+' of '+TRIES+').'; setTimeout(function(){attempt(k+1);},6000); } else { fm.submit(); } });
+  };
+  attempt(1);}
 (function(){if(new URLSearchParams(location.search).get('submitted')==='1'){window.addEventListener('DOMContentLoaded',function(){
   const p=document.getElementById('proc');p.innerHTML='<div style="background:#161b22;border:1px solid #21262d;border-radius:12px;padding:30px 34px;max-width:420px;text-align:center;"><div style="font-size:2rem;margin-bottom:10px;">📨</div><div style="font-size:1rem;font-weight:700;color:#3ba8a0;margin-bottom:8px;">Submission received</div><div style="font-size:.84rem;color:#8b949e;margin-bottom:16px;">Thank you. Your X-ray has reached the AEGIS team. Dr Loh will read it with the AEGIS Desktop App and reply by email.</div><button onclick="var p=document.getElementById(\'proc\');p.classList.remove(\'active\');history.replaceState(null,\'\',location.pathname);location.reload();" style="padding:8px 26px;background:#2E8B84;color:#fff;border:none;border-radius:6px;font-weight:700;cursor:pointer;">Close</button></div>';p.classList.add('active');});}})();
 </script>
