@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AEGIS™ Bone &amp; Joint X-ray — Knee Osteoarthritis Triage · Loh Kah Meng</title>
+<meta name="description" content="AEGIS Bone & Joint X-ray: an AEGIS AI ensemble grades knee osteoarthritis (Kellgren-Lawrence 0-4) from a front-view knee X-ray and gives one of four colours, with safety checks that refuse a film that is not a knee or is turned sideways. GREEN is safety-first: 1 diseased knee in 683 GREEN results on held-out films. Public demo with 10 sample films. A clinician always stays in command.">
+<link rel="canonical" href="https://aegishumanai.com/project-32-bone-joint-xray.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AEGIS™ Bone &amp; Joint X-ray — Knee Osteoarthritis Triage">
+<meta property="og:description" content="Knee osteoarthritis grading from a front-view X-ray with four-colour triage and safety checks that refuse what it should not read. Try 10 sample films. A clinician always stays in command.">
+<meta property="og:image" content="https://aegishumanai.com/assets/p32/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ── Audience tiles ─────────────────────────────────────── */
+.audience-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:20px 0;}
+.aud-tile{border-radius:12px;padding:16px 13px;text-align:center;cursor:default;}
+.aud-tile .aud-icon{font-size:26px;margin-bottom:8px;}
+.aud-tile .aud-who{font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:5px;}
+.aud-tile .aud-need{font-size:11.5px;line-height:1.55;}
+.aud-tile.clin{background:#e8f0fc;border:2px solid #003366;}.aud-tile.clin .aud-who{color:#003366;}
+.aud-tile.res{background:#f0f8f0;border:2px solid #007700;}.aud-tile.res .aud-who{color:#007700;}
+.aud-tile.edu{background:#fff8e0;border:2px solid #C49A00;}.aud-tile.edu .aud-who{color:#7a5a00;}
+.aud-tile.stu{background:#f5f0fb;border:2px solid #5a3d8c;}.aud-tile.stu .aud-who{color:#5a3d8c;}
+.aud-tile.hosp{background:#fff0f0;border:2px solid #C00000;}.aud-tile.hosp .aud-who{color:#C00000;}
+
+/* ── Capability cards ───────────────────────────────────── */
+.cap-stack{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0;}
+.cap-card{border-radius:14px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.10);}
+.cap-card-head{padding:14px 16px 12px;color:white;font-weight:800;}
+.cap-card-head .layer{font-size:10px;letter-spacing:2px;text-transform:uppercase;opacity:.8;margin-bottom:3px;}
+.cap-card-head .title{font-size:16px;}
+.cap-card-body{padding:14px 16px;background:white;font-size:12.5px;line-height:1.7;color:#2a3a50;}
+.cap-card.triage  .cap-card-head{background:#7a2000;}
+.cap-card.ood     .cap-card-head{background:#900020;}
+.cap-card.cls     .cap-card-head{background:#003366;}
+.cap-badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border-radius:20px;padding:2px 8px;margin-top:8px;}
+.cap-badge.triage{background:#fff0f0;color:#7a2000;}
+.cap-badge.ood{background:#ffe8ec;color:#900020;}
+.cap-badge.cls{background:#e8f0fc;color:#003366;}
+
+/* ── Science callouts ───────────────────────────────────── */
+.sci-duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0;}
+.sci-box{border-radius:12px;padding:16px 18px;border-left:5px solid;}
+.sci-box.derm{background:#e8f0fc;border-color:#003366;}
+.sci-box.ml{background:#f0f8f0;border-color:#007700;}
+.sci-box .sci-head{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:7px;}
+.sci-box.derm .sci-head{color:#003366;}.sci-box.ml .sci-head{color:#007700;}
+.sci-box p{font-size:12.5px;line-height:1.65;color:#2a3a50;}
+.sci-feat{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.sci-feat span{background:white;border:1px solid rgba(0,0,0,.12);border-radius:6px;font-size:11px;font-weight:600;padding:3px 8px;color:#2a3a50;}
+
+/* ── Zone strip ─────────────────────────────────────────── */
+.zone-strip{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0;}
+.zone-chip{flex:1;min-width:130px;border-radius:12px;padding:14px 16px;font-size:12.5px;line-height:1.55;}
+.zone-chip strong{display:block;font-size:14px;font-weight:900;margin-bottom:4px;}
+.zone-chip.green{background:#0d2918;border:2px solid #16a34a;color:#86efac;}.zone-chip.green strong{color:#4ade80;}
+.zone-chip.yellow{background:#1f1000;border:2px solid #ca8a04;color:#fcd34d;}.zone-chip.yellow strong{color:#fbbf24;}
+.zone-chip.orange{background:#1f0a00;border:2px solid #ea580c;color:#fdba74;}.zone-chip.orange strong{color:#fb923c;}
+.zone-chip.red{background:#1f0000;border:2px solid #dc2626;color:#fca5a5;}.zone-chip.red strong{color:#f87171;}
+
+/* ── 6 class grid ───────────────────────────────────────── */
+.class-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0;}
+.class-card{border-radius:10px;padding:12px 14px;border:1px solid #cfd7e2;}
+.class-card.mal{background:#fff0f0;border-color:#C00000;}
+.class-card.sus{background:#fff8e0;border-color:#C49A00;}
+.class-card.ben{background:#f0fdf4;border-color:#2E8B84;}
+.class-card .cc-tag{font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:5px;}
+.class-card.mal .cc-tag{color:#C00000;}.class-card.sus .cc-tag{color:#7a5a00;}.class-card.ben .cc-tag{color:#007a5e;}
+.class-card .cc-name{font-size:13px;font-weight:700;color:#2a3a50;margin-bottom:4px;}
+.class-card .cc-desc{font-size:11.5px;color:#4a5a6a;line-height:1.5;}
+
+/* ── Engine metrics ─────────────────────────────────────── */
+.engine-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0;}
+.engine-trio-item{background:#f0f6ff;border-radius:10px;padding:14px;border-left:4px solid #003366;text-align:center;}
+.engine-trio-item .ev{font-size:22px;font-weight:900;color:#003366;}
+.engine-trio-item .ek{font-size:11px;color:#595959;margin-top:2px;font-weight:600;letter-spacing:.5px;}
+.mel-box{background:#ffe8ec;border:2px solid #C00000;border-radius:12px;padding:16px 20px;margin:16px 0;}
+.mel-box strong{color:#900020;}
+
+/* ── CTA strip ──────────────────────────────────────────── */
+.cta-strip{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0;}
+.cta-primary{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(180deg,#c9a24b,#b28c33);color:#0f1720;font-weight:700;font-size:14px;padding:13px 22px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.18);}
+.cta-secondary{display:inline-flex;align-items:center;gap:9px;background:white;color:#003366;font-weight:700;font-size:14px;padding:12px 20px;border-radius:999px;text-decoration:none;border:2px solid #003366;}
+.cta-tertiary{display:inline-flex;align-items:center;gap:9px;background:#900020;color:white;font-weight:700;font-size:14px;padding:12px 20px;border-radius:999px;text-decoration:none;}
+
+/* ── Indemnity ──────────────────────────────────────────── */
+.indemnity{background:#fff7ec;border:1px solid #e7cfa0;border-left:5px solid #c9a24b;border-radius:14px;padding:18px 20px;font-size:13px;line-height:1.65;color:#4a3d24;}
+.indemnity strong{color:#7a5b17;}
+
+/* ── Validated results table ─────────────────────────────── */
+.data-table td.num, .data-table th.num { text-align:right; }
+
+@media(max-width:720px){
+  .audience-grid{grid-template-columns:1fr 1fr;}
+  .cap-stack{grid-template-columns:1fr;}
+  .sci-duo{grid-template-columns:1fr;}
+  .class-grid{grid-template-columns:1fr 1fr;}
+  .engine-trio{grid-template-columns:1fr 1fr;}
+  .zone-strip{flex-direction:column;}
+  .cta-strip{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="container">
+    <a href="index.html" class="brand"><img src="assets/logo-mark-nav.png" alt="" class="brand-mark">Loh Kah Meng<span class="dot">.</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html#philosophy">Philosophy</a></li>
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="prof-dhanjoo-ghista.html">In Tribute</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════════════ HERO ═══════════════════════════════ -->
+<header class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / Work / AEGIS™ Bone &amp; Joint X-ray</div>
+    <div class="tag tag-aqua">Biomedical Engineering &middot; Orthopaedics &middot; Knee X-ray &middot; Osteoarthritis Triage</div>
+    <h1>AEGIS™ Bone &amp; Joint X-ray &mdash; Knee Osteoarthritis Triage</h1>
+    <figure class="hero-image" style="margin:18px 0 10px;">
+      <img src="assets/p32/hero.jpg" alt="Four knee X-rays from the public research dataset, from a healthy knee to severe osteoarthritis, each with its AEGIS colour" style="width:100%;height:auto;border-radius:12px;display:block;" loading="lazy">
+      <figcaption style="font-size:11.5px;color:var(--text-muted);margin-top:6px;text-align:right;">Real research films (Mendeley Digital Knee X-ray Images, CC BY 4.0) with the colour the AEGIS Desktop App gave them.</figcaption>
+    </figure>
+    <p class="lede">Knee osteoarthritis is graded on plain X-rays with the <strong>Kellgren&ndash;Lawrence (KL) scale</strong>, from 0 (normal) to 4 (severe). AEGIS Bone &amp; Joint X-ray reads one front-view knee X-ray, estimates the KL grade with an <strong>AEGIS AI ensemble</strong>, and gives one of <strong>four colours</strong>. Before any reading, <strong>safety checks refuse</strong> a film that is not a knee, is turned sideways or is too small &mdash; it never guesses. A clinician makes every decision.</p>
+    <div class="meta-row">
+      <div class="meta-item"><div class="k">Modality</div><div class="v">Plain knee X-ray, front view (AP) &middot; one or both knees on a film &middot; PNG, JPG, TIFF, DICOM</div></div>
+      <div class="meta-item"><div class="k">Output</div><div class="v">KL grade 0&ndash;4 &middot; chance of osteoarthritis (KL 2+) &middot; four-colour triage &middot; refusal with the reason</div></div>
+      <div class="meta-item"><div class="k">Validated result</div><div class="v">AUC 0.99 for osteoarthritis (KL 2+) &middot; 82% exact KL grade &middot; weighted kappa 0.92 &middot; held-out films</div></div>
+      <div class="meta-item"><div class="k">Audience</div><div class="v">GPs &middot; Orthopaedic and rheumatology teams &middot; Radiographers &middot; Clinical AI educators &middot; BME students</div></div>
+    </div>
+    <div class="cta-strip" style="margin-top:18px;">
+      <a class="cta-primary" href="apps/aegis-p32-bonejoint.html">&#129461; &nbsp;Try the 10 sample films &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════ LIVE TOOL ══════════════════════════ -->
+<section style="padding:10px 0 6px;background:#f4f7fb;">
+  <div class="container">
+    <h2 style="margin-top:0;">Try it now &mdash; 10 sample films</h2>
+    <p>Every colour is there, plus two films the system <strong>must refuse</strong>: a chest X-ray and a knee film turned on its side. Pick a film, press <em>Read this film</em>, and see the colour, the most likely grade and what the clinician should do next. The results are the ones the AEGIS Desktop App gave on the same films.</p>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0;">
+      <figure style="margin:0"><img src="assets/p32/YELLOW_KL0_normal.jpg" alt="Healthy knee" style="width:100%;border-radius:8px;display:block;background:#000;" loading="lazy"><figcaption style="font-size:11px;margin-top:4px;"><strong style="color:#a16207;">YELLOW</strong> &middot; KL 0</figcaption></figure>
+      <figure style="margin:0"><img src="assets/p32/ORANGE_KL2_mild_a.jpg" alt="Mild osteoarthritis" style="width:100%;border-radius:8px;display:block;background:#000;" loading="lazy"><figcaption style="font-size:11px;margin-top:4px;"><strong style="color:#c2410c;">ORANGE</strong> &middot; KL 2</figcaption></figure>
+      <figure style="margin:0"><img src="assets/p32/RED_KL3_moderate.jpg" alt="Moderate osteoarthritis" style="width:100%;border-radius:8px;display:block;background:#000;" loading="lazy"><figcaption style="font-size:11px;margin-top:4px;"><strong style="color:#b91c1c;">RED</strong> &middot; KL 3</figcaption></figure>
+      <figure style="margin:0"><img src="assets/p32/RED_KL4_severe.jpg" alt="Severe osteoarthritis" style="width:100%;border-radius:8px;display:block;background:#000;" loading="lazy"><figcaption style="font-size:11px;margin-top:4px;"><strong style="color:#b91c1c;">RED</strong> &middot; KL 4</figcaption></figure>
+      <figure style="margin:0"><img src="assets/p32/REFUSED_chest_xray_not_a_knee.jpg" alt="Chest X-ray, refused" style="width:100%;border-radius:8px;display:block;background:#000;max-height:96px;object-fit:cover;" loading="lazy"><figcaption style="font-size:11px;margin-top:4px;"><strong style="color:#4b5563;">REFUSED</strong> &middot; not a knee</figcaption></figure>
+    </div>
+    <div class="cta-strip">
+      <a class="cta-primary" href="apps/aegis-p32-bonejoint.html">&#129461; &nbsp;Open the sample films &rarr;</a>
+      <a class="cta-secondary" href="mailto:aegisloh@aegishumanai.com?subject=AEGIS%20Bone%20%26%20Joint%20X-ray%20%E2%80%94%20Clinical%20Collaboration%20Enquiry">&#127973; &nbsp;Clinical collaboration enquiry</a>
+    </div>
+    <p style="font-size:12px;color:var(--text-muted);margin-top:8px;">Sample films are public research images. Never a clinical diagnosis. A qualified clinician must interpret every finding.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════ THE 4 COLOURS ═════════════════════ -->
+<section style="padding:10px 0 4px;">
+  <div class="container">
+    <h2 style="margin-top:0;">The four colours &mdash; safety first</h2>
+    <div class="zone-strip">
+      <div class="zone-chip green"><strong>GREEN &middot; Healthy, verified</strong>Every reading is low, every safety check is passed, and the film comes from a validated X-ray machine.</div>
+      <div class="zone-chip yellow"><strong>YELLOW &middot; Watch</strong>KL 0&ndash;1 but not verified. Human advice if the patient chooses.</div>
+      <div class="zone-chip orange"><strong>ORANGE &middot; Mild</strong>Mild osteoarthritis likely (KL 2). Human review strongly advised.</div>
+      <div class="zone-chip red"><strong>RED &middot; Moderate or severe</strong>KL 3&ndash;4 likely. See a human expert.</div>
+    </div>
+    <p><strong>GREEN is hard to earn on purpose.</strong> A diseased knee called healthy is the worst mistake this kind of tool can make, so GREEN needs every reading to agree that the knee is healthy. On films held out from training, <strong>1 diseased knee in 683 GREEN results</strong> (upper 95% bound 0.7%). The price is honest: about 7 in 10 healthy knees reach GREEN; the rest show YELLOW, which still means &ldquo;no osteoarthritis expected&rdquo;.</p>
+    <p><strong>GREEN needs a validated machine.</strong> Ordinary PNG or JPG files carry no record of the X-ray machine, so a film that would be GREEN is shown as YELLOW with the note <em>&ldquo;would be GREEN on a validated machine&rdquo;</em>. You will see this on the sample films.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════ SAFETY CHECKS ═════════════════════ -->
+<section style="padding:10px 0 4px;background:#f4f7fb;">
+  <div class="container">
+    <h2 style="margin-top:0;">It refuses rather than guesses</h2>
+    <div class="cap-stack">
+      <div class="cap-card ood"><div class="cap-card-head"><div class="layer">Check 1</div><div class="title">Is this a knee?</div></div><div class="cap-card-body">A film that does not look like a front-view knee X-ray is refused. In testing, 399 of 400 chest X-rays were refused; 99.4% of knee films passed.</div></div>
+      <div class="cap-card triage"><div class="cap-card-head"><div class="layer">Check 2</div><div class="title">Is it the right way up?</div></div><div class="cap-card-body">Films turned sideways were refused every time; upside-down films 1,631 of 1,633. A turned film could otherwise be misread.</div></div>
+      <div class="cap-card cls"><div class="cap-card-head"><div class="layer">Check 3</div><div class="title">Can it be read reliably?</div></div><div class="cap-card-body">Films under 120 pixels on a side are refused. GREEN is also re-checked on the same film seen a little wider, so a tight crop cannot sneak a diseased knee into GREEN.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ RESULTS ════════════════════════════ -->
+<section style="padding:8px 0 4px;">
+  <div class="container">
+    <h2 style="margin-top:0;">Validated results &mdash; reported as measured</h2>
+    <p>Every figure comes from films the system did not learn from: five-fold testing where X-rays of the same knee never appear on both sides.</p>
+    <div class="engine-trio">
+      <div class="engine-trio-item"><div class="ev">0.99</div><div class="ek">AUC &middot; osteoarthritis (KL 2+) vs not</div></div>
+      <div class="engine-trio-item"><div class="ev">0.92</div><div class="ek">Weighted kappa &middot; KL grade vs experts</div></div>
+      <div class="engine-trio-item"><div class="ev">1 / 683</div><div class="ek">Diseased knees in GREEN</div></div>
+    </div>
+    <table class="data-table">
+      <thead><tr><th>Colour</th><th>What it means</th><th class="num">How often it is right (held-out films)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>GREEN</strong></td><td>Healthy knee</td><td class="num">682 of 683 truly KL 0&ndash;1</td></tr>
+        <tr><td><strong>ORANGE</strong></td><td>Mild osteoarthritis likely</td><td class="num">79% truly KL 2 or worse</td></tr>
+        <tr><td><strong>RED</strong></td><td>Moderate or severe likely</td><td class="num">92% truly KL 3&ndash;4</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:12.5px;color:var(--text-muted);">Honest notes: exact KL grade matches the experts 82% of the time; most misses are one grade apart, and KL 1 against KL 2 is the hardest call &mdash; it is hard for human readers too. On held-out films 11 diseased knees landed in YELLOW: not GREEN, but without the stronger ORANGE warning. The colour rule was also tested against the standard AEGIS index method, and the grade-based colours were kept because they were safer.</p>
+    <p style="font-size:12.5px;color:var(--text-muted);">Repeatable: the same film gives the same result every time (3,589 of 3,589 identical on a full re-run), and on two different processors the same grade on 100% of films.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════ DATASET & INTEGRITY ═══════════════ -->
+<section style="padding:10px 0 4px;background:#f4f7fb;">
+  <div class="container">
+    <h2 style="margin-top:0;">Dataset, limits and data governance</h2>
+    <p>Trained and tested on the public <strong>Digital Knee X-ray Images</strong> dataset (Gornale SS &amp; Patravali PU, Mendeley Data, CC BY 4.0): <strong>1,633 front-view knee films</strong> after removing duplicates, each graded by medical experts. We thank the authors and the two medical experts who graded every film.</p>
+    <p><strong>Limits, stated plainly.</strong> One dataset, one X-ray machine. Performance on other machines and populations has not yet been tested, which is why GREEN is reserved for validated machines. The public page runs no AI: the samples show the Desktop App&rsquo;s results. Films you send are read by Dr Loh with the AEGIS Desktop App and answered by email.</p>
+    <div class="indemnity" style="margin:16px 0;">
+      <strong>Ground rules.</strong><br>
+      1. <strong>Not a medical device and not a diagnosis.</strong> AEGIS Bone &amp; Joint X-ray is a research-stage tool. Nothing it outputs is medical advice or a substitute for a qualified clinician.<br>
+      2. <strong>De-identified data only.</strong> Remove names and IDs before sending any image.<br>
+      3. <strong>Liability release.</strong> Users and contributing institutions agree to indemnify and hold harmless AEGIS, Dr Loh Kah Meng and associated parties from any claims arising from use of or reliance on AEGIS outputs.<br>
+      4. <strong>DUA required</strong> before any institutional data exchange.<br>
+      5. <strong>PDPA compliance.</strong> All data handled under PDPA and applicable governance frameworks.
+    </div>
+    <div class="cta-strip">
+      <a class="cta-primary" href="mailto:aegisloh@aegishumanai.com?subject=AEGIS%20Bone%20%26%20Joint%20X-ray%20%E2%80%94%20Institutional%20Enquiry">&#127973; &nbsp;Institutional &amp; clinical enquiry</a>
+      <a class="cta-tertiary" href="mailto:aegisloh@aegishumanai.com?subject=AEGIS%20Bone%20%26%20Joint%20X-ray%20%E2%80%94%20Research%20Collaboration">&#128300; &nbsp;Research collaboration</a>
+    </div>
+    <div style="margin-top:18px;padding:13px 16px;background:#e0eaf8;border-radius:10px;font-size:13px;color:#1a2535;line-height:1.7;">
+      <strong>Also in the AEGIS Clinical AI portfolio:</strong> &nbsp;
+      <a href="project-24-brain-tumor.html" style="color:#003366;font-weight:700;">AEGIS TumorSentinel</a> — Brain Tumour MRI &nbsp;&middot;&nbsp;
+      <a href="project-25-ocular-tumor.html" style="color:#003366;font-weight:700;">AEGIS OcuGuard</a> — Ocular Tumour Triage &nbsp;&middot;&nbsp;
+      <a href="seal-team-injuries.html" style="color:#003366;font-weight:700;">AEGIS Seal Team Injuries</a> — TBI &amp; Phantom Limb
+    </div>
+    <p style="font-size:11.5px;color:var(--text-muted);margin-top:12px;">Aegis™ is a trade mark application of Dr Loh Kah Meng.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-row">
+    <div class="footer-brand">
+      <img src="assets/logo-mark-gold-footer.png" alt="Loh Kah Meng signature mark" class="footer-mark">
+      <div class="copyright">&copy; 2026 Loh Kah Meng. Built with real data and honest write-ups.</div>
+    </div>
+    <ul class="footer-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="prof-dhanjoo-ghista.html">In Tribute</a></li>
+      <li><a href="https://www.linkedin.com/in/kah-meng-loh-5b57bb21" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="mailto:aegisloh@aegishumanai.com">Email</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E5ZR5LF113"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-E5ZR5LF113');</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token":"7d3dc3aee49c49ea96443ed061a43e02"}'></script>
+<a href="/subscribe" id="aegis-sub-btn" aria-label="Subscribe for new AEGIS app alerts" style="position:fixed;right:18px;bottom:18px;z-index:99999;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#c9a24b,#b28c33);color:#0f1720;font-weight:700;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;padding:11px 16px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.18);line-height:1"><span style="font-size:15px">&#128235;</span> Get new-app alerts</a>
+</body>
+</html>

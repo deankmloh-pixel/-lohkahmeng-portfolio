@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AEGIS™ Bone &amp; Joint X-ray · Knee Osteoarthritis Triage</title>
+<meta name="description" content="AEGIS Bone & Joint X-ray: try 10 sample knee X-rays and see the four-colour triage, including the safety checks that refuse a film that is not a knee or is turned sideways. Human in command. Research demo, not a diagnosis.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{--bg:#0d1117;--sf:#161b22;--sf2:#1c2128;--bd:#21262d;--bdl:#30363d;--tx:#e6edf3;--txm:#8b949e;--txd:#6e7681;
+--ac:#2E8B84;--acl:#3ba8a0;--vr:#16A34A;--hi:#FACC15;--mi:#EA580C;--lo:#C0392B;--rf:#6b7280;
+--vbg:#0d2e14;--vbd:#1a4d22;--hbg:#2d2600;--hbd:#6b5a00;--mbg:#2d1400;--mbd:#7a3200;--lbg:#2d0a0a;--lbd:#7a1a1a;--rbg:#1f2328;--rbd:#4b5563;}
+html,body{height:100%;font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--tx);}
+body{display:flex;flex-direction:column;min-height:100vh;}
+.topbar{background:#0f1f3d;border-bottom:2px solid #c9a24b;display:flex;align-items:center;gap:12px;padding:8px 18px;flex-wrap:wrap;}
+.topbar img{height:30px;}
+.brand-name{font-size:.86rem;font-weight:800;letter-spacing:.06em;color:#fff;}
+.brand-sub{font-size:.66rem;color:#c9d4e3;}
+.tb-nav{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:.72rem;}
+.tb-nav a{color:#c9d4e3;text-decoration:none;}.tb-nav a:hover{color:#fff;}
+.tb-badge{background:#132a52;border:1px solid #33507f;border-radius:4px;padding:3px 9px;font-size:.64rem;font-weight:700;color:#c9d4e3;}
+.hic{background:#0f2a2a;border-bottom:1px solid #1f4d4a;color:#bfe9e4;font-size:.78rem;padding:8px 18px;line-height:1.45;}
+.hic strong{color:#fff;}
+.main{display:flex;flex:1;min-height:0;}
+.lp{width:360px;flex-shrink:0;background:var(--sf);border-right:1px solid var(--bd);display:flex;flex-direction:column;}
+.lp-hdr{padding:12px 14px 9px;border-bottom:1px solid var(--bd);}
+.lp-title{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--txm);}
+.lp-sub{font-size:.68rem;color:var(--txd);margin-top:2px;}
+.cards{flex:1;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:6px;max-height:calc(100vh - 210px);}
+.case-card{display:flex;background:var(--sf2);border:1px solid var(--bd);border-radius:8px;cursor:pointer;overflow:hidden;transition:border-color .15s;}
+.case-card:hover{border-color:var(--acl);}
+.case-card.selected.zone-verified{border-color:var(--vr);background:var(--vbg);}
+.case-card.selected.zone-high{border-color:var(--hi);background:var(--hbg);}
+.case-card.selected.zone-mid{border-color:var(--mi);background:var(--mbg);}
+.case-card.selected.zone-low{border-color:var(--lo);background:var(--lbg);}
+.case-card.selected.zone-ref{border-color:var(--rf);background:var(--rbg);}
+.card-img-wrap{width:96px;height:64px;flex-shrink:0;background:#000;}
+.card-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;}
+.card-body{flex:1;padding:6px 10px;min-width:0;}
+.card-case{font-size:.58rem;font-weight:600;color:var(--txd);text-transform:uppercase;letter-spacing:.06em;}
+.card-title{font-size:.78rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.card-desc{font-size:.65rem;color:var(--txm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.card-foot{margin-top:3px;}
+.zone-badge{font-size:.56rem;font-weight:800;letter-spacing:.05em;padding:2px 6px;border-radius:3px;}
+.zone-badge.verified{background:var(--vbg);color:#4ade80;border:1px solid var(--vbd);}
+.zone-badge.high{background:var(--hbg);color:var(--hi);border:1px solid var(--hbd);}
+.zone-badge.mid{background:var(--mbg);color:#fb923c;border:1px solid var(--mbd);}
+.zone-badge.low{background:var(--lbg);color:#f87171;border:1px solid var(--lbd);}
+.zone-badge.ref{background:var(--rbg);color:#d1d5db;border:1px solid var(--rbd);}
+.submit-area{padding:8px 10px;border-top:1px solid var(--bd);}
+.submit-btn{width:100%;padding:10px;border:none;border-radius:7px;cursor:pointer;background:var(--ac);color:#fff;font-size:.82rem;font-weight:700;}
+.submit-btn:hover{background:var(--acl);}
+.rp{flex:1;display:flex;flex-direction:column;min-width:0;overflow-y:auto;}
+.idle{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--txd);padding:40px 20px;text-align:center;}
+.idle .ic{font-size:2.8rem;opacity:.3;}
+.detail{display:none;padding:16px 20px;gap:16px;flex-direction:column;}
+.dh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;}
+.dh-title{font-size:1rem;font-weight:800;}
+.dh-desc{font-size:.74rem;color:var(--txm);margin-top:2px;}
+.dh-badge{background:var(--sf2);border:1px solid var(--bdl);border-radius:4px;padding:3px 8px;font-size:.64rem;font-weight:700;color:var(--txm);}
+.read-btn{align-self:flex-start;padding:9px 30px;background:var(--ac);color:#fff;border:none;border-radius:6px;font-size:.86rem;font-weight:700;cursor:pointer;}
+.read-btn:hover{background:var(--acl);}
+.db{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;}
+.panel{background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:12px 14px;}
+.sec-lbl{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--txd);margin-bottom:8px;}
+.film{background:#000;border-radius:5px;display:flex;align-items:center;justify-content:center;min-height:260px;}
+.film img{max-width:100%;max-height:420px;display:block;}
+.result{display:none;}
+.zone-box{border-radius:8px;padding:12px 14px;margin-bottom:12px;}
+.zone-box .zt{font-size:1.05rem;font-weight:900;letter-spacing:.04em;}
+.zone-box .zd{font-size:.8rem;margin-top:3px;line-height:1.4;}
+.zone-box.verified{background:#16A34A;color:#fff;}
+.zone-box.high{background:#FACC15;color:#1F2937;}
+.zone-box.mid{background:#EA580C;color:#fff;}
+.zone-box.low{background:#C0392B;color:#fff;}
+.zone-box.ref{background:#4b5563;color:#fff;}
+.kv{display:flex;justify-content:space-between;font-size:.8rem;padding:6px 0;border-bottom:1px solid var(--bd);}
+.kv .k{color:var(--txm);} .kv .v{font-weight:700;text-align:right;}
+.bar{height:6px;background:var(--bd);border-radius:3px;margin:6px 0 2px;overflow:hidden;}
+.bar i{display:block;height:6px;border-radius:3px;transition:width .8s cubic-bezier(.4,0,.2,1);}
+.remarks{margin-top:10px;font-size:.74rem;color:#c9d1d9;line-height:1.5;}
+.remarks li{margin-left:16px;}
+.nextstep{margin-top:12px;font-size:.78rem;background:#0f2a2a;border:1px solid #1f4d4a;border-radius:6px;padding:9px 12px;color:#bfe9e4;line-height:1.45;}
+details.how{margin:4px 20px 20px;background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:10px 14px;font-size:.8rem;line-height:1.6;color:#c9d1d9;}
+details.how summary{cursor:pointer;font-weight:700;color:var(--tx);}
+details.how p{margin-top:8px;}
+details.how table{border-collapse:collapse;margin-top:8px;width:100%;font-size:.76rem;}
+details.how td{border:1px solid var(--bd);padding:5px 8px;vertical-align:top;}
+.foot{font-size:.68rem;color:var(--txd);padding:8px 20px 70px;}
+.proc{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:200;flex-direction:column;align-items:center;justify-content:center;gap:12px;}
+.proc.active{display:flex;}
+.spinner{width:34px;height:34px;border:3px solid var(--bdl);border-top-color:var(--ac);border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:150;align-items:center;justify-content:center;}
+.modal.active{display:flex;}
+.box{background:var(--sf);border:2px dashed var(--ac);border-radius:12px;padding:26px 30px;max-width:440px;width:92%;}
+.box h3{font-size:1rem;margin-bottom:6px;}
+.box p{font-size:.76rem;color:var(--txm);margin-bottom:12px;line-height:1.45;}
+.box input[type=text],.box input[type=email]{width:100%;padding:9px 12px;background:#0d1117;border:1px solid #30363d;border-radius:6px;color:#e6edf3;font-size:.86rem;margin-bottom:10px;}
+.box label{display:flex;gap:8px;font-size:.72rem;color:var(--txm);margin:6px 0 12px;line-height:1.4;}
+.up-btn{background:var(--ac);color:#fff;border:none;border-radius:7px;padding:9px 20px;font-size:.8rem;font-weight:700;cursor:pointer;}
+.up-btn:disabled{opacity:.45;cursor:not-allowed;}
+.fname{font-size:.72rem;color:var(--acl);margin:8px 0;min-height:1em;}
+.err{font-size:.72rem;color:#f87171;min-height:1em;margin-top:6px;}
+.close{display:inline-block;margin-left:12px;font-size:.72rem;color:var(--txd);cursor:pointer;}
+@media(max-width:820px){.main{flex-direction:column;}.lp{width:100%;border-right:none;border-bottom:1px solid var(--bd);}
+.cards{max-height:300px;}.db{grid-template-columns:1fr;}.tb-nav{margin-left:0;}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <img src="../assets/logo-mark-nav.png" alt="Aegis™ logo">
+  <div><div class="brand-name">AEGIS™ DIAGNOSTIC AUGMENTING SYSTEMS · Bone &amp; Joint X-ray · aegishumanai.com</div>
+  <div class="brand-sub">Bone &amp; Joint X-ray · Knee osteoarthritis triage · AEGIS AI ensemble</div></div>
+  <div class="tb-nav"><a href="../project-32-bone-joint-xray.html">← Case study</a><a href="../index.html#work">All systems</a>
+  <span class="tb-badge">WEB LIVE v0.1 · Desktop App Rev11 · DEMO</span></div>
+</div>
+<div class="hic"><strong>Human in command.</strong> The AI gives a colour and a grade; a qualified clinician makes every decision. This is a research demonstration on public research films &mdash; not a diagnosis and not a medical device.</div>
+<div class="main">
+  <div class="lp">
+    <div class="lp-hdr"><div class="lp-title">Sample knee X-rays</div>
+    <div class="lp-sub">10 samples · every colour + 2 films the system must refuse · click one, then press Read</div></div>
+    <div class="cards" id="cards">
+      <div class="case-card zone-high" id="card-0" onclick="selectCase(0)">
+        <div class="card-img-wrap"><img src="../assets/p32/GREEN_eligible_KL0_normal.jpg" alt="Healthy knee (KL 0)" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-case">Sample 1</div>
+          <div class="card-title">Healthy knee (KL 0)</div>
+          <div class="card-desc">Low on every check - would be GREEN on a validated machine</div>
+          <div class="card-foot"><span class="zone-badge high">YELLOW</span></div>
+        </div>
+      </div>
+      <div class="case-card zone-high" id="card-1" onclick="selectCase(1)">
+        <div class="card-img-wrap"><img src="../assets/p32/GREEN_eligible_KL1_doubtful.jpg" alt="Doubtful (KL 1)" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-case">Sample 2</div>
+          <div class="card-title">Doubtful (KL 1)</div>
+          <div class="card-desc">Low on every check - would be GREEN on a validated machine</div>
+          <div class="card-foot"><span class="zone-badge high">YELLOW</span></div>
+        </div>
+      </div>
+      <div class="case-card zone-high" id="card-2" onclick="selectCase(2)">
+        <div class="card-img-wrap"><img src="../assets/p32/YELLOW_KL0_normal.jpg" alt="Healthy knee (KL 0)" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-case">Sample 3</div>
+          <div class="card-title">Healthy knee (KL 0)</div>
+          <div class="card-desc">Low, but not every GREEN safety check was passed</div>
+          <div class="card-foot"><span class="zone-badge high">YELLOW</span></div>
+        </div>
+      </div>
+      <div class="case-card zone-high" id="card-3" onclick="selectCase(3)">
+        <div class="card-img-wrap"><img src="../assets/p32/YELLOW_KL1_doubtful.jpg" alt="Doubtful (KL 1), both knees" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-case">Sample 4</div>
+          <div class="card-title">Doubtful (KL 1), both knees</div>
+          <div class="card-desc">More serious knee reported</div>
+          <div class="card-foot"><span class="zone-badge high">YELLOW</span></div>
+        </div>
+      </div>
+      <div class="case-card zone-mid" id="card-4" onclick="selectCase(4)">
+        <div class="card-img-wrap"><img src="../assets/p32/ORANGE_KL2_mild_a.jpg" alt="Mild osteoarthritis (KL 2)" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-case">Sample 5</div>
+          <div class="card-title">Mild osteoarthritis (KL 2)</div>
+          <div class="card-desc">Definite bone spurs</div>
+          <div class="card-foot"><span class="zone-badge mid">ORANGE</span></div>
+        </div>
+      </div>
+      <div class="case-card zone-mid" id="card-5" onclick="selectCase(5)">
+        <div class="card-img-wrap"><img src="../assets/p32/ORANGE_KL2_mild_b.jpg" alt="Mild osteoarthritis (KL 2), both knees" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-case">Sample 6</div>
+          <div class="card-title">Mild osteoarthritis (KL 2), both knees</div>
+          <div class="card-desc">More serious knee reported</div>
+          <div class="card-foot"><span class="zone-badge mid">ORANGE</span></div>
+        </div>
+      </div>
+      <div class="case-card zone-low" id="card-6" onclick="selectCase(6)">
+        <div class="card-img-wrap"><img src="../assets/p32/RED_KL3_moderate.jpg" alt="Moderate osteoarthritis (KL 3)" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-case">Sample 7</div>
+          <div class="card-title">Moderate osteoarthritis (KL 3)</div>
+          <div class="card-desc">Joint space narrowing</div>
+          <div class="card-foot"><span class="zone-badge low">RED</span></div>
+        </div>
+      </div>
+      <div class="case-card zone-low" id="card-7" onclick="selectCase(7)">
+        <div class="card-img-wrap"><img src="../assets/p32/RED_KL4_severe.jpg" alt="Severe osteoarthritis (KL 4)" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-case">Sample 8</div>
+          <div class="card-title">Severe osteoarthritis (KL 4)</div>
+          <div class="card-desc">Bone-on-bone, large spurs</div>
+          <div class="card-foot"><span class="zone-badge low">RED</span></div>
+        </div>
+      </div>
+      <div class="case-card zone-ref" id="card-8" onclick="selectCase(8)">
+        <div class="card-img-wrap"><img src="../assets/p32/REFUSED_knee_turned_sideways.jpg" alt="Knee film turned sideways" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-case">Sample 9</div>
+          <div class="card-title">Knee film turned sideways</div>
+          <div class="card-desc">Safety check - must be refused</div>
+          <div class="card-foot"><span class="zone-badge ref">REFUSED</span></div>
+        </div>
+      </div>
+      <div class="case-card zone-ref" id="card-9" onclick="selectCase(9)">
+        <div class="card-img-wrap"><img src="../assets/p32/REFUSED_chest_xray_not_a_knee.jpg" alt="Chest X-ray, not a knee" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-case">Sample 10</div>
+          <div class="card-title">Chest X-ray, not a knee</div>
+          <div class="card-desc">Safety check - must be refused</div>
+          <div class="card-foot"><span class="zone-badge ref">REFUSED</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="submit-area"><button class="submit-btn" onclick="openUpload()">⬆ Send us your knee X-ray</button></div>
+  </div>
+  <div class="rp">
+    <div class="idle" id="idle"><div class="ic">🦵</div><div>Select a sample knee X-ray on the left, then press <strong>Read this film</strong>.</div></div>
+    <div class="detail" id="detail">
+      <div class="dh"><div><div class="dh-title" id="dh-title">—</div><div class="dh-desc" id="dh-desc">—</div></div><span class="dh-badge">SAMPLE</span></div>
+      <button class="read-btn" id="read-btn" onclick="readFilm()">Read this film</button>
+      <div class="db">
+        <div class="panel"><div class="sec-lbl">Knee X-ray (front view)</div><div class="film"><img id="film" alt="Knee X-ray" style="display:none"></div></div>
+        <div class="panel"><div class="sec-lbl">AEGIS reading</div>
+          <div id="waiting" style="font-size:.8rem;color:var(--txd);">Press <strong>Read this film</strong> to see the result.</div>
+          <div class="result" id="result"></div>
+        </div>
+      </div>
+    </div>
+    <details class="how"><summary>How it works &mdash; and what it does not do</summary>
+      <p><strong>What it reads.</strong> One front-view (AP) knee X-ray. The AEGIS AI ensemble estimates the Kellgren&ndash;Lawrence (KL) grade from 0 (normal) to 4 (severe) and the chance that osteoarthritis is present (KL 2 or worse). If a film shows both knees, the more serious knee is reported.</p>
+      <table>
+        <tr><td style="color:#4ade80;font-weight:800;">GREEN</td><td>Healthy knee, verified: every reading is low, every safety check is passed, and the film comes from a validated X-ray machine.</td></tr>
+        <tr><td style="color:#FACC15;font-weight:800;">YELLOW</td><td>Watch: KL 0&ndash;1 but not verified. Human advice if the patient chooses.</td></tr>
+        <tr><td style="color:#fb923c;font-weight:800;">ORANGE</td><td>Mild osteoarthritis likely (KL 2): human review strongly advised.</td></tr>
+        <tr><td style="color:#f87171;font-weight:800;">RED</td><td>Moderate or severe osteoarthritis likely (KL 3&ndash;4): see a human expert.</td></tr>
+        <tr><td style="color:#d1d5db;font-weight:800;">REFUSED</td><td>Not a knee front view, turned sideways, or too small to read. No reading is given.</td></tr>
+      </table>
+      <p><strong>Why the GREEN samples show YELLOW here.</strong> GREEN is only given for films from a validated X-ray machine. PNG and JPG files carry no machine record, so the system shows YELLOW and says it <em>would be GREEN on a validated machine</em>. The Desktop App behaves the same way.</p>
+      <p><strong>Built to be safe.</strong> GREEN was set so that a diseased knee is very rarely called GREEN: on films held out from training, 1 diseased knee in 683 GREEN results. Grade agreement with the medical experts: 82% exact grade, weighted kappa 0.92. Most misses are one grade apart, KL 1 against KL 2 the hardest.</p>
+      <p><strong>Limits.</strong> Trained and tested on one public research dataset (Mendeley Digital Knee X-ray Images, CC BY 4.0). Performance on other machines and populations is not yet tested. The samples on this page show the Desktop App&rsquo;s results on the same films; this page itself runs no AI.</p>
+    </details>
+    <div class="foot">Aegis™ is a trade mark application of Dr Loh Kah Meng. Research demonstration only &mdash; not for clinical use. Knee films: Gornale SS &amp; Patravali PU, Digital Knee X-ray Images, Mendeley Data (CC BY 4.0); chest film: NIH ChestX-ray14 (public).</div>
+  </div>
+</div>
+<div class="proc" id="proc"><div class="spinner"></div><div style="font-size:.8rem;color:var(--txm);">Reading the film…</div></div>
+<div class="modal" id="modal" onclick="if(event.target===this)closeUpload()">
+  <div class="box">
+    <h3>Send us your knee X-ray</h3>
+    <p>For research and education. Your film goes by email to the AEGIS team; Dr Loh reads it with the AEGIS Desktop App and replies by email. <strong>Remove your name and any ID from the image first.</strong> Front view (AP), JPG or PNG.</p>
+    <form id="p32-form" action="https://formsubmit.co/61e85a09f4cd056788bd23d6cf953b67" method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="_subject" value="AEGIS Bone and Joint X-ray Submission">
+      <input type="hidden" name="_cc" value="dean.kmloh@gmail.com">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://aegishumanai.com/apps/aegis-p32-bonejoint.html?submitted=1">
+      <input type="hidden" name="_replyto" id="replyToField" value="">
+      <input type="text" id="user-name" name="name" placeholder="Your name" autocomplete="name">
+      <input type="email" id="user-email" name="email" placeholder="Your email (for the reply)" autocomplete="email">
+      <input type="file" id="file-input" name="xray_image" accept="image/jpeg,image/png" style="display:none" onchange="pickFile(event)">
+      <label><input type="checkbox" id="consent" onchange="checkReady()"> I have removed personal details from the image and understand this is a research demonstration, not a diagnosis.</label>
+      <button type="button" class="up-btn" onclick="document.getElementById('file-input').click()">Choose file</button>
+      <div class="fname" id="fname"></div>
+      <button type="button" class="up-btn" id="send-btn" onclick="sendFilm()" disabled style="background:#16A34A;">▶ Send</button>
+      <span class="close" onclick="closeUpload()">✕ Cancel</span>
+      <div class="err" id="err"></div>
+    </form>
+  </div>
+</div>
+<script>
+const CASES=[{"id": 0, "title": "Healthy knee (KL 0)", "short": "Low on every check - would be GREEN on a validated machine", "img": "../assets/p32/GREEN_eligible_KL0_normal.jpg", "zone": "HIGH", "grade": 0, "gradeText": "KL 0 - normal", "remarks": ["would be GREEN on a validated machine; this film has no validated machine record - advisory, capped at YELLOW"], "chanceText": "under 1%", "bar": 1}, {"id": 1, "title": "Doubtful (KL 1)", "short": "Low on every check - would be GREEN on a validated machine", "img": "../assets/p32/GREEN_eligible_KL1_doubtful.jpg", "zone": "HIGH", "grade": 1, "gradeText": "KL 1 - doubtful", "remarks": ["would be GREEN on a validated machine; this film has no validated machine record - advisory, capped at YELLOW"], "chanceText": "under 1%", "bar": 1}, {"id": 2, "title": "Healthy knee (KL 0)", "short": "Low, but not every GREEN safety check was passed", "img": "../assets/p32/YELLOW_KL0_normal.jpg", "zone": "HIGH", "grade": 0, "gradeText": "KL 0 - normal", "remarks": ["machine not validated - advisory"], "chanceText": "under 1%", "bar": 1}, {"id": 3, "title": "Doubtful (KL 1), both knees", "short": "More serious knee reported", "img": "../assets/p32/YELLOW_KL1_doubtful.jpg", "zone": "HIGH", "grade": 1, "gradeText": "KL 1 - doubtful", "remarks": ["machine not validated - advisory", "both knees on one film - the more serious knee is reported"], "chanceText": "under 1%", "bar": 1}, {"id": 4, "title": "Mild osteoarthritis (KL 2)", "short": "Definite bone spurs", "img": "../assets/p32/ORANGE_KL2_mild_a.jpg", "zone": "MID", "grade": 2, "gradeText": "KL 2 - mild", "remarks": ["machine not validated - advisory"], "chanceText": "over 99%", "bar": 99.5}, {"id": 5, "title": "Mild osteoarthritis (KL 2), both knees", "short": "More serious knee reported", "img": "../assets/p32/ORANGE_KL2_mild_b.jpg", "zone": "MID", "grade": 2, "gradeText": "KL 2 - mild", "remarks": ["machine not validated - advisory", "both knees on one film - the more serious knee is reported"], "chanceText": "over 99%", "bar": 99.5}, {"id": 6, "title": "Moderate osteoarthritis (KL 3)", "short": "Joint space narrowing", "img": "../assets/p32/RED_KL3_moderate.jpg", "zone": "LOW", "grade": 3, "gradeText": "KL 3 - moderate", "remarks": ["machine not validated - advisory"], "chanceText": "over 99%", "bar": 99.5}, {"id": 7, "title": "Severe osteoarthritis (KL 4)", "short": "Bone-on-bone, large spurs", "img": "../assets/p32/RED_KL4_severe.jpg", "zone": "LOW", "grade": 4, "gradeText": "KL 4 - severe", "remarks": ["machine not validated - advisory"], "chanceText": "over 99%", "bar": 99.5}, {"id": 8, "title": "Knee film turned sideways", "short": "Safety check - must be refused", "img": "../assets/p32/REFUSED_knee_turned_sideways.jpg", "zone": "REFUSED", "msg": "This film appears to be turned sideways or upside down. Please open it the right way up (knee front view, thigh at the top). No reading is given."}, {"id": 9, "title": "Chest X-ray, not a knee", "short": "Safety check - must be refused", "img": "../assets/p32/REFUSED_chest_xray_not_a_knee.jpg", "zone": "REFUSED", "msg": "This film does not look like a knee X-ray (front view, as the AEGIS AI ensemble was trained on). No reading is given - please check the film, or refer it to a human expert."}];
+const ZCSS={VERIFIED:'verified',HIGH:'high',MID:'mid',LOW:'low',REFUSED:'ref'};
+const ZTITLE={VERIFIED:'GREEN — Healthy knee, verified',HIGH:'YELLOW — Watch',MID:'ORANGE — Mild osteoarthritis likely',LOW:'RED — Moderate or severe osteoarthritis likely',REFUSED:'REFUSED — No reading given'};
+const ZDO={VERIFIED:'No action needed beyond routine care.',HIGH:'Human advice if the patient chooses.',MID:'Human review strongly advised.',LOW:'See a human expert (orthopaedic or rheumatology review).',REFUSED:'Please check the film, or refer it to a human expert. Nothing was read.'};
+const BARC={VERIFIED:'#16A34A',HIGH:'#FACC15',MID:'#EA580C',LOW:'#C0392B'};
+let cur=null;
+function selectCase(id){
+  document.querySelectorAll('.case-card').forEach(e=>e.classList.remove('selected'));
+  document.getElementById('card-'+id).classList.add('selected');
+  const c=CASES[id]; cur=id;
+  document.getElementById('idle').style.display='none';
+  document.getElementById('detail').style.display='flex';
+  document.getElementById('dh-title').textContent=c.title;
+  document.getElementById('dh-desc').textContent=c.short;
+  var fi=document.getElementById('film');fi.src=c.img;fi.style.display='block';
+  document.getElementById('result').style.display='none';
+  document.getElementById('waiting').style.display='block';
+  if(window.innerWidth<820){document.getElementById('detail').scrollIntoView({behavior:'smooth'});}
+}
+function esc(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));}
+function readFilm(){
+  if(cur===null)return; const c=CASES[cur];
+  document.getElementById('proc').classList.add('active');
+  setTimeout(function(){
+    document.getElementById('proc').classList.remove('active');
+    const z=ZCSS[c.zone]; let h='<div class="zone-box '+z+'"><div class="zt">'+ZTITLE[c.zone]+'</div><div class="zd">'+(c.zone==='REFUSED'?esc(c.msg):ZDO[c.zone])+'</div></div>';
+    if(c.zone!=='REFUSED'){
+      h+='<div class="kv"><span class="k">Most likely grade</span><span class="v">'+esc(c.gradeText)+'</span></div>';
+      h+='<div class="kv" style="border-bottom:none"><span class="k">Chance of osteoarthritis (KL 2+)</span><span class="v">'+esc(c.chanceText)+'</span></div>';
+      h+='<div class="bar"><i id="barfill" style="width:0;background:'+BARC[c.zone]+'"></i></div>';
+      if(c.remarks&&c.remarks.length){h+='<ul class="remarks">'+c.remarks.map(r=>'<li>'+esc(r)+'</li>').join('')+'</ul>';}
+      h+='<div class="nextstep"><strong>What to do:</strong> '+ZDO[c.zone]+' The clinician decides.</div>';
+    } else { h+='<div class="nextstep"><strong>Why this matters:</strong> the system only reads front-view knee X-rays the right way up. Anything else is refused rather than guessed.</div>'; }
+    const r=document.getElementById('result'); r.innerHTML=h; r.style.display='block';
+    document.getElementById('waiting').style.display='none';
+    const b=document.getElementById('barfill'); if(b){setTimeout(()=>{b.style.width=c.bar+'%';},30);}
+  },1200);
+}
+function openUpload(){document.getElementById('modal').classList.add('active');}
+function closeUpload(){document.getElementById('modal').classList.remove('active');}
+let picked=false;
+function pickFile(e){const f=e.target.files[0];const er=document.getElementById('err');er.textContent='';picked=false;
+  if(!f){document.getElementById('fname').textContent='';checkReady();return;}
+  if(!/\.(jpe?g|png)$/i.test(f.name)){er.textContent='Please choose a JPG or PNG file.';}
+  else if(f.size>10*1024*1024){er.textContent='The file is over 10 MB. Please send a smaller copy.';}
+  else{picked=true;document.getElementById('fname').textContent=f.name;}
+  checkReady();}
+function checkReady(){document.getElementById('send-btn').disabled=!(picked&&document.getElementById('consent').checked);}
+function sendFilm(){const n=document.getElementById('user-name').value.trim(),m=document.getElementById('user-email').value.trim(),er=document.getElementById('err');
+  if(!n){er.textContent='Please enter your name.';return;}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){er.textContent='Please enter a valid email.';return;}
+  if(!picked){er.textContent='Please choose a JPG or PNG file.';return;}
+  document.getElementById('replyToField').value=m; document.getElementById('p32-form').submit();}
+(function(){if(new URLSearchParams(location.search).get('submitted')==='1'){window.addEventListener('DOMContentLoaded',function(){
+  const p=document.getElementById('proc');p.innerHTML='<div style="background:#161b22;border:1px solid #21262d;border-radius:12px;padding:30px 34px;max-width:420px;text-align:center;"><div style="font-size:2rem;margin-bottom:10px;">📨</div><div style="font-size:1rem;font-weight:700;color:#3ba8a0;margin-bottom:8px;">Submission received</div><div style="font-size:.84rem;color:#8b949e;margin-bottom:16px;">Thank you. Your X-ray has reached the AEGIS team. Dr Loh will read it with the AEGIS Desktop App and reply by email.</div><button onclick="var p=document.getElementById(\'proc\');p.classList.remove(\'active\');history.replaceState(null,\'\',location.pathname);location.reload();" style="padding:8px 26px;background:#2E8B84;color:#fff;border:none;border-radius:6px;font-weight:700;cursor:pointer;">Close</button></div>';p.classList.add('active');});}})();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E5ZR5LF113"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-E5ZR5LF113');</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token":"7d3dc3aee49c49ea96443ed061a43e02"}'></script>
+<a href="/subscribe" id="aegis-sub-btn" aria-label="Subscribe for new AEGIS app alerts" style="position:fixed;right:18px;bottom:18px;z-index:99999;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#c9a24b,#b28c33);color:#0f1720;font-weight:700;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;padding:11px 16px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.18);line-height:1"><span style="font-size:15px">&#128235;</span> Get new-app alerts</a>
+</body>
+</html>

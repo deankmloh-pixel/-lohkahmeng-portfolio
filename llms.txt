@@ -29,6 +29,7 @@
 - [P21 Parkinson Station — Voice & Drawing Assessment](https://aegishumanai.com/project-21-parkinson.html): 11-engine consensus board on voice acoustics and spiral drawing tests. Champion AUC 0.846. Companion textbook and lab sheet.
 - [P22 NeuroScan — Alzheimer's MRI Classification](https://aegishumanai.com/project-22-alzheimer.html): 4-engine SVM ensemble with pixel-level false-colour MRI tissue mapping and NDI 0–100 scoring. Champion AUC 0.8511. Six annotated demo cases.
 - [P23 SkinScan — Skin Disease Triage Classifier](https://aegishumanai.com/project-23-skin-disease.html): zone-adaptive 3-engine ensemble (Nu-SVC, SVM, XGBoost) on dermoscopy images, 7 skin disease classes (MEL/BCC/AK/VASC/NV/BKL/DF), independent melanoma safety flag, HIGH-zone AUC 0.9131. Seven annotated demo cases from HAM10000.
+- [AEGIS Bone & Joint X-ray — Knee Osteoarthritis Triage](https://aegishumanai.com/project-32-bone-joint-xray.html): grades knee osteoarthritis (Kellgren-Lawrence 0-4) from a front-view knee X-ray with four-colour triage; safety-first GREEN (1 diseased knee in 683 GREEN on held-out films); refuses non-knee and sideways films. Ten sample films, public research dataset (Mendeley, CC BY 4.0).
 - [P15 Ocular Station — Spot the Disease](https://aegishumanai.com/diagnostics/oras/): live Spot the Disease learning station.
 - [P20 Breast app](https://aegishumanai.com/apps/aegis-p20-breast.html): live clinical imaging game.
 - [P21 Parkinson app](https://aegishumanai.com/apps/aegis-p21-parkinson.html): live voice and drawing quiz station.
