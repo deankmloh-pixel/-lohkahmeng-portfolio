@@ -27,7 +27,9 @@ body{display:flex;flex-direction:column;min-height:100vh;}
 .lp-hdr{padding:12px 14px 9px;border-bottom:1px solid var(--bd);}
 .lp-title{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--txm);}
 .lp-sub{font-size:.68rem;color:var(--txd);margin-top:2px;}
-.cards{flex:1;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:6px;max-height:calc(100vh - 210px);}
+.cards{flex:1;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:6px;max-height:calc(100vh - 330px);min-height:220px;}
+.tb-send{background:#16A34A;color:#fff;border:none;border-radius:6px;padding:6px 12px;font-size:.72rem;font-weight:700;cursor:pointer;}
+.tb-send:hover{background:#15803d;}
 .case-card{display:flex;flex-shrink:0;background:var(--sf2);border:1px solid var(--bd);border-radius:8px;cursor:pointer;overflow:hidden;transition:border-color .15s;}
 .case-card:hover{border-color:var(--acl);}
 .case-card.selected.zone-GREEN{border-color:var(--vr);background:var(--vbg);}
@@ -107,13 +109,14 @@ details.how td{border:1px solid var(--bd);padding:5px 8px;vertical-align:top;}
   <div><div class="brand-name">AEGIS™ DIAGNOSTIC AUGMENTING SYSTEMS · Multi-Morbidity Index · aegishumanai.com</div>
   <div class="brand-sub">Multi-Morbidity Index · two or more long-term conditions · AEGIS AI ensemble</div></div>
   <div class="tb-nav"><a href="../project-34-multi-morbidity-index.html">← Case study</a><a href="../index.html#work">All systems</a>
-  <span class="tb-badge">WEB LIVE v0.1 · Desktop App v0.6 · DEMO</span></div>
+  <button class="tb-send" onclick="openUpload()">✉ Send us a case</button>
+  <span class="tb-badge">WEB LIVE v0.2 · Desktop App v0.6 · DEMO</span></div>
 </div>
 <div class="hic"><strong>Human in command.</strong> The AI gives a colour for the chance that an adult already lives with two or more long-term conditions; a qualified clinician makes every decision. This is a research demonstration on public survey data &mdash; not a diagnosis and not a medical device.</div>
 <div class="main">
   <div class="lp">
     <div class="lp-hdr"><div class="lp-title">Sample adults</div>
-    <div class="lp-sub">10 samples · every colour · click one, then press Read</div></div>
+    <div class="lp-sub">10 samples · every colour · click one, then press Read · or send us your own case</div></div>
     <div class="cards" id="cards">
       <div class="case-card zone-GREEN" id="card-0" onclick="selectCase(0)">
         <div class="card-icon">HEALTH<br>CHECK</div>
@@ -218,6 +221,7 @@ details.how td{border:1px solid var(--bd);padding:5px 8px;vertical-align:top;}
         <div class="panel"><div class="sec-lbl">AEGIS reading</div>
           <div id="waiting" style="font-size:.8rem;color:var(--txd);">Press <strong>Read this case</strong> to see the result.</div>
           <div class="result" id="result"></div>
+          <button class="submit-btn" style="margin-top:12px" onclick="openUpload()">⬆ Send us a case of your own</button>
         </div>
       </div>
     </div>
