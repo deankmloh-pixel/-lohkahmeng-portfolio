@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AEGIS™ Multi-Morbidity Index — Two or More Long-Term Conditions · Loh Kah Meng</title>
+<meta name="description" content="AEGIS Multi-Morbidity Index: from 24 routine health-check measurements, an AEGIS AI ensemble estimates the chance that an adult already lives with two or more long-term conditions and gives one colour - GREEN, YELLOW, ORANGE or RED. AUC 0.88 on a later US survey cycle it never saw. Public demo with 10 sample adults. A clinician always stays in command.">
+<link rel="canonical" href="https://aegishumanai.com/project-34-multi-morbidity-index.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AEGIS™ Multi-Morbidity Index — Two or More Long-Term Conditions">
+<meta property="og:description" content="One colour for the chance that an adult already has two or more long-term conditions, from a routine health check. GREEN only when testing proves it safe. Try 10 sample adults. A clinician always stays in command.">
+<meta property="og:image" content="https://aegishumanai.com/assets/p34/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+.zone-strip{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0;}
+.zone-chip{flex:1;min-width:150px;border-radius:12px;padding:14px 16px;font-size:12.5px;line-height:1.55;}
+.zone-chip strong{display:block;font-size:14px;font-weight:900;margin-bottom:4px;}
+.zone-chip.green{background:#0d2918;border:2px solid #16a34a;color:#86efac;}.zone-chip.green strong{color:#4ade80;}
+.zone-chip.yellow{background:#1f1000;border:2px solid #ca8a04;color:#fcd34d;}.zone-chip.yellow strong{color:#fbbf24;}
+.zone-chip.orange{background:#1f0a00;border:2px solid #ea580c;color:#fdba74;}.zone-chip.orange strong{color:#fb923c;}
+.zone-chip.red{background:#1f0000;border:2px solid #dc2626;color:#fca5a5;}.zone-chip.red strong{color:#f87171;}
+.engine-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0;}
+.engine-trio-item{background:#f0f6ff;border-radius:10px;padding:14px;border-left:4px solid #003366;text-align:center;}
+.engine-trio-item .ev{font-size:22px;font-weight:900;color:#003366;}
+.engine-trio-item .ek{font-size:11px;color:#595959;margin-top:2px;font-weight:600;letter-spacing:.5px;}
+.cond-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0;}
+.cond{background:#f0f6ff;border:1px solid #cfd7e2;border-radius:10px;padding:10px 12px;font-size:12.5px;font-weight:700;color:#003366;text-align:center;}
+.cta-strip{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0;}
+.cta-primary{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(180deg,#c9a24b,#b28c33);color:#0f1720;font-weight:700;font-size:14px;padding:13px 22px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.18);}
+.cta-secondary{display:inline-flex;align-items:center;gap:9px;background:white;color:#003366;font-weight:700;font-size:14px;padding:12px 20px;border-radius:999px;text-decoration:none;border:2px solid #003366;}
+.cta-tertiary{display:inline-flex;align-items:center;gap:9px;background:#900020;color:white;font-weight:700;font-size:14px;padding:12px 20px;border-radius:999px;text-decoration:none;}
+.indemnity{background:#fff7ec;border:1px solid #e7cfa0;border-left:5px solid #c9a24b;border-radius:14px;padding:18px 20px;font-size:13px;line-height:1.65;color:#4a3d24;}
+.indemnity strong{color:#7a5b17;}
+.data-table td.num, .data-table th.num { text-align:right; }
+@media(max-width:720px){
+  .engine-trio{grid-template-columns:1fr 1fr;}
+  .cond-grid{grid-template-columns:1fr 1fr;}
+  .zone-strip{flex-direction:column;}
+  .cta-strip{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="container">
+    <a href="index.html" class="brand"><img src="assets/logo-mark-nav.png" alt="" class="brand-mark">Loh Kah Meng<span class="dot">.</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html#philosophy">Philosophy</a></li>
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="prof-dhanjoo-ghista.html">In Tribute</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════════════ HERO ═══════════════════════════════ -->
+<header class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / Work / AEGIS™ Multi-Morbidity Index</div>
+    <div class="tag tag-aqua">Biomedical Engineering &middot; Chronic Disease &middot; Multimorbidity &middot; Health Screening</div>
+    <h1>AEGIS™ Multi-Morbidity Index &mdash; Two or More Long-Term Conditions</h1>
+    <figure class="hero-image" style="margin:18px 0 10px;">
+      <img src="assets/p34/hero.jpg" alt="Four groups of 100 adults: in GREEN about 2 had two or more long-term conditions, in YELLOW about 7, in ORANGE about 27, in RED about 70" style="width:100%;height:auto;border-radius:12px;display:block;" loading="lazy">
+      <figcaption style="font-size:11.5px;color:var(--text-muted);margin-top:6px;text-align:right;">Each dot is an adult from a later survey cycle the system never saw; a filled dot had two or more long-term conditions (NHANES 2021&ndash;2023).</figcaption>
+    </figure>
+    <p class="lede">Many adults live with <strong>two or more long-term conditions at once</strong> &mdash; diabetes with high blood pressure, kidney disease with heart disease &mdash; and each one makes the others harder to manage. AEGIS Multi-Morbidity Index reads <strong>24 routine health-check measurements</strong>: age and sex, body size, blood pressure, HbA1c, cholesterol, kidney and liver tests, a blood count and a urine test. An <strong>AEGIS AI ensemble</strong> estimates the chance that the person already has two or more of eight doctor-diagnosed conditions and gives one colour. A clinician makes every decision.</p>
+    <div class="meta-row">
+      <div class="meta-item"><div class="k">Input</div><div class="v">24 routine health-check measurements &middot; only age, sex, HbA1c and creatinine required</div></div>
+      <div class="meta-item"><div class="k">Output</div><div class="v">Chance of two or more long-term conditions &middot; one colour: GREEN, YELLOW, ORANGE or RED &middot; PDF reading</div></div>
+      <div class="meta-item"><div class="k">Validated result</div><div class="v">AUC 0.88 on 5,189 US adults from a later survey cycle &middot; GREEN: about 2 in 100 have two or more conditions</div></div>
+      <div class="meta-item"><div class="k">Audience</div><div class="v">Primary-care and health-screening teams &middot; Community and practice nurses &middot; Public-health educators &middot; BME and data-science students</div></div>
+    </div>
+    <div class="cta-strip" style="margin-top:18px;">
+      <a class="cta-primary" href="apps/aegis-multimorbidity-index.html">&#129658; &nbsp;Try the 10 sample adults &rarr;</a>
+    </div>
+  </div>
+</header>
+<!-- ═══════════════════ LIVE TOOL ══════════════════════════ -->
+<section style="padding:10px 0 6px;background:#f4f7fb;">
+  <div class="container">
+    <h2 style="margin-top:0;">Try it now &mdash; 10 sample adults</h2>
+    <p>Every colour is there, including people with a few measurements missing. Pick an adult, press <em>Read this case</em>, and see the colour, what it means and what the clinician should do next. The results are the ones the AEGIS Desktop App gave for the same people.</p>
+    <div class="cta-strip">
+      <a class="cta-primary" href="apps/aegis-multimorbidity-index.html">&#129658; &nbsp;Open the sample adults &rarr;</a>
+      <a class="cta-secondary" href="mailto:aegisloh@aegishumanai.com?subject=AEGIS%20Multi-Morbidity%20Index%20%E2%80%94%20Clinical%20Collaboration%20Enquiry">&#127973; &nbsp;Clinical collaboration enquiry</a>
+    </div>
+    <p style="font-size:12px;color:var(--text-muted);margin-top:8px;">Sample adults come from a public US health survey. Never a clinical diagnosis. A qualified clinician must interpret every result.</p>
+  </div>
+</section>
+<!-- ═══════════════════ WHAT IT COUNTS ════════════════════ -->
+<section style="padding:10px 0 4px;">
+  <div class="container">
+    <h2 style="margin-top:0;">The eight conditions it counts</h2>
+    <p>A person counts as multimorbid when a doctor has told them they have <strong>two or more</strong> of these:</p>
+    <div class="cond-grid">
+      <div class="cond">Diabetes</div><div class="cond">High blood pressure</div><div class="cond">Heart disease</div><div class="cond">Stroke</div>
+      <div class="cond">Kidney disease</div><div class="cond">COPD</div><div class="cond">Cancer</div><div class="cond">Liver disease</div>
+    </div>
+  </div>
+</section>
+<!-- ═══════════════════ THE COLOURS ═══════════════════════ -->
+<section style="padding:10px 0 4px;background:#f4f7fb;">
+  <div class="container">
+    <h2 style="margin-top:0;">Four colours &mdash; and a GREEN that had to be earned</h2>
+    <div class="zone-strip">
+      <div class="zone-chip green"><strong>GREEN &middot; Low</strong>About 2 in 100 adults like this had two or more conditions. No further action needed for this screen.</div>
+      <div class="zone-chip yellow"><strong>YELLOW &middot; Watch</strong>About 7 in 100. A check with a doctor is the person&rsquo;s choice.</div>
+      <div class="zone-chip orange"><strong>ORANGE &middot; Caution</strong>About 27 in 100. A doctor&rsquo;s review is strongly advised.</div>
+      <div class="zone-chip red"><strong>RED &middot; Serious</strong>About 70 in 100. The person must see a doctor.</div>
+    </div>
+    <p><strong>GREEN has to be proved.</strong> In AEGIS, GREEN tells a person &ldquo;low&rdquo; and is given only when testing proves that fewer than 5 in 100 such people have the condition. Here it was about 2 in 100, and even the cautious upper estimate stayed under 3 in 100. If too many measurements are missing, the system does not guess: it says it could not assess and asks for a doctor&rsquo;s review.</p>
+  </div>
+</section>
+<!-- ═══════════════════ RESULTS ════════════════════════════ -->
+<section style="padding:8px 0 4px;">
+  <div class="container">
+    <h2 style="margin-top:0;">Validated results &mdash; reported as measured</h2>
+    <p>The system learned from US adults surveyed in 2017&ndash;March 2020 and was then tested on <strong>5,189 adults from the 2021&ndash;2023 survey cycle</strong> that it never saw.</p>
+    <div class="engine-trio">
+      <div class="engine-trio-item"><div class="ev">0.88</div><div class="ek">AUC &middot; two or more conditions</div></div>
+      <div class="engine-trio-item"><div class="ev">98 in 100</div><div class="ek">multimorbid adults given a colour above GREEN</div></div>
+      <div class="engine-trio-item"><div class="ev">12,717</div><div class="ek">US adults in learning and testing</div></div>
+    </div>
+    <table class="data-table">
+      <thead><tr><th>Colour</th><th>Share of adults</th><th class="num">Had two or more conditions (2021&ndash;2023 test cycle)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>GREEN</strong></td><td>25%</td><td class="num">1.7% (22 of 1,288)</td></tr>
+        <tr><td><strong>YELLOW</strong></td><td>21%</td><td class="num">6.5% (72 of 1,105)</td></tr>
+        <tr><td><strong>ORANGE</strong></td><td>31%</td><td class="num">26.7% (435 of 1,630)</td></tr>
+        <tr><td><strong>RED</strong></td><td>22%</td><td class="num">70.4% (821 of 1,166)</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:12.5px;color:var(--text-muted);">Honest notes: an AUC of 0.88 ranks people well but is below the AEGIS standard of 0.90 for a clinical tool, so this is a screening aid, not a diagnosis. It works about as well for women as for men and across the survey&rsquo;s ethnic groups, but less well for younger adults: at ages 20&ndash;39 it flags only about 1 in 3 of those who have two or more conditions. The colour group rates are measured; one person&rsquo;s own chance can differ.</p>
+  </div>
+</section>
+<!-- ═══════════════════ DATASET & INTEGRITY ═══════════════ -->
+<section style="padding:10px 0 4px;background:#f4f7fb;">
+  <div class="container">
+    <h2 style="margin-top:0;">Dataset, limits and data governance</h2>
+    <p>Built on the <strong>US National Health and Nutrition Examination Survey (NHANES)</strong> of the CDC National Center for Health Statistics, a public survey with a physical examination and laboratory tests: 7,528 adults from 2017&ndash;March 2020 to learn from and 5,189 adults from 2021&ndash;2023 to test on. We thank NCHS and every person who took part.</p>
+    <p><strong>Limits, stated plainly.</strong> US adults only; no population outside the US has been tested yet. The conditions are those a doctor had told the person about, so undiagnosed disease is not counted. Measurement units follow US laboratory practice (for example mg/dL). The public page runs no AI: the samples show the Desktop App&rsquo;s results. Cases you send are read by Dr Loh with the AEGIS Desktop App and answered by email.</p>
+    <div class="indemnity" style="margin:16px 0;">
+      <strong>Ground rules.</strong><br>
+      1. <strong>Not a medical device and not a diagnosis.</strong> AEGIS Multi-Morbidity Index is a research-stage tool. Nothing it outputs is medical advice or a substitute for a qualified clinician.<br>
+      2. <strong>De-identified data only.</strong> Never send names, IC numbers or any ID.<br>
+      3. <strong>Liability release.</strong> Users and contributing institutions agree to indemnify and hold harmless AEGIS, Dr Loh Kah Meng and associated parties from any claims arising from use of or reliance on AEGIS outputs.<br>
+      4. <strong>DUA required</strong> before any institutional data exchange.<br>
+      5. <strong>PDPA compliance.</strong> All data handled under PDPA and applicable governance frameworks.
+    </div>
+    <div class="cta-strip">
+      <a class="cta-primary" href="mailto:aegisloh@aegishumanai.com?subject=AEGIS%20Multi-Morbidity%20Index%20%E2%80%94%20Institutional%20Enquiry">&#127973; &nbsp;Institutional &amp; clinical enquiry</a>
+      <a class="cta-tertiary" href="mailto:aegisloh@aegishumanai.com?subject=AEGIS%20Multi-Morbidity%20Index%20%E2%80%94%20Research%20Collaboration">&#128300; &nbsp;Research collaboration</a>
+    </div>
+    <div style="margin-top:18px;padding:13px 16px;background:#e0eaf8;border-radius:10px;font-size:13px;color:#1a2535;line-height:1.7;">
+      <strong>Also in the AEGIS Clinical AI portfolio:</strong> &nbsp;
+      <a href="project-30-breast-cancer-prognosis.html" style="color:#003366;font-weight:700;">AEGIS Breast Cancer Prognosis</a> — 5-Year Recurrence Risk &nbsp;&middot;&nbsp;
+      <a href="project-32-bone-joint-xray.html" style="color:#003366;font-weight:700;">AEGIS Bone &amp; Joint X-ray</a> — Knee Osteoarthritis Triage &nbsp;&middot;&nbsp;
+      <a href="project-24-brain-tumor.html" style="color:#003366;font-weight:700;">AEGIS TumorSentinel</a> — Brain Tumour MRI
+    </div>
+    <p style="font-size:11.5px;color:var(--text-muted);margin-top:12px;">Aegis™ is a trade mark application of Dr Loh Kah Meng.</p>
+  </div>
+</section>
+<footer>
+  <div class="container footer-row">
+    <div class="footer-brand">
+      <img src="assets/logo-mark-gold-footer.png" alt="Loh Kah Meng signature mark" class="footer-mark">
+      <div class="copyright">&copy; 2026 Loh Kah Meng. Built with real data and honest write-ups.</div>
+    </div>
+    <ul class="footer-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="prof-dhanjoo-ghista.html">In Tribute</a></li>
+      <li><a href="https://www.linkedin.com/in/kah-meng-loh-5b57bb21" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="mailto:aegisloh@aegishumanai.com">Email</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E5ZR5LF113"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-E5ZR5LF113');</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token":"7d3dc3aee49c49ea96443ed061a43e02"}'></script>
+<a href="/subscribe" id="aegis-sub-btn" aria-label="Subscribe for new AEGIS app alerts" style="position:fixed;right:18px;bottom:18px;z-index:99999;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#c9a24b,#b28c33);color:#0f1720;font-weight:700;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;padding:11px 16px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.18);line-height:1"><span style="font-size:15px">&#128235;</span> Get new-app alerts</a>
+</body>
+</html>

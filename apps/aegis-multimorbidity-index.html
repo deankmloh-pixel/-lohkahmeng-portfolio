@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AEGIS™ Multi-Morbidity Index · Two or More Long-Term Conditions</title>
+<meta name="description" content="AEGIS Multi-Morbidity Index: try 10 sample adults and see the AEGIS colour for the chance of having two or more long-term conditions, from routine health-check measurements. Human in command. Research demo, not a diagnosis.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{--bg:#0d1117;--sf:#161b22;--sf2:#1c2128;--bd:#21262d;--bdl:#30363d;--tx:#e6edf3;--txm:#8b949e;--txd:#6e7681;
+--ac:#2E8B84;--acl:#3ba8a0;--vr:#16A34A;--hi:#FACC15;--mi:#EA580C;--lo:#C0392B;
+--vbg:#0d2e14;--vbd:#1a4d22;--hbg:#2d2600;--hbd:#6b5a00;--mbg:#2d1400;--mbd:#7a3200;--lbg:#2d0a0a;--lbd:#7a1a1a;}
+html,body{height:100%;font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--tx);}
+body{display:flex;flex-direction:column;min-height:100vh;}
+.topbar{background:#0f1f3d;border-bottom:2px solid #c9a24b;display:flex;align-items:center;gap:12px;padding:8px 18px;flex-wrap:wrap;}
+.topbar img{height:72px;width:auto;flex-shrink:0;}
+.brand-name{font-size:.86rem;font-weight:800;letter-spacing:.06em;color:#fff;}
+.brand-sub{font-size:.66rem;color:#c9d4e3;}
+.tb-nav{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:.72rem;}
+.tb-nav a{color:#c9d4e3;text-decoration:none;}.tb-nav a:hover{color:#fff;}
+.tb-badge{background:#132a52;border:1px solid #33507f;border-radius:4px;padding:3px 9px;font-size:.64rem;font-weight:700;color:#c9d4e3;}
+.hic{background:#0f2a2a;border-bottom:1px solid #1f4d4a;color:#bfe9e4;font-size:.78rem;padding:8px 18px;line-height:1.45;}
+.hic strong{color:#fff;}
+.main{display:flex;flex:1;min-height:0;}
+.lp{width:360px;flex-shrink:0;background:var(--sf);border-right:1px solid var(--bd);display:flex;flex-direction:column;}
+.lp-hdr{padding:12px 14px 9px;border-bottom:1px solid var(--bd);}
+.lp-title{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--txm);}
+.lp-sub{font-size:.68rem;color:var(--txd);margin-top:2px;}
+.cards{flex:1;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:6px;max-height:calc(100vh - 210px);}
+.case-card{display:flex;flex-shrink:0;background:var(--sf2);border:1px solid var(--bd);border-radius:8px;cursor:pointer;overflow:hidden;transition:border-color .15s;}
+.case-card:hover{border-color:var(--acl);}
+.case-card.selected.zone-GREEN{border-color:var(--vr);background:var(--vbg);}
+.case-card.selected.zone-YELLOW{border-color:var(--hi);background:var(--hbg);}
+.case-card.selected.zone-ORANGE{border-color:var(--mi);background:var(--mbg);}
+.case-card.selected.zone-RED{border-color:var(--lo);background:var(--lbg);}
+.card-icon{width:54px;flex-shrink:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.6rem;font-weight:700;letter-spacing:.06em;line-height:1.25;color:#7fd3c7;background:#0f1f3d;}
+.card-body{flex:1;padding:6px 10px;min-width:0;}
+.card-case{font-size:.58rem;font-weight:600;color:var(--txd);text-transform:uppercase;letter-spacing:.06em;}
+.card-title{font-size:.78rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.card-desc{font-size:.65rem;color:var(--txm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.card-foot{margin-top:3px;}
+.zone-badge{font-size:.56rem;font-weight:800;letter-spacing:.05em;padding:2px 6px;border-radius:3px;}
+.zone-badge.GREEN{background:var(--vbg);color:#4ade80;border:1px solid var(--vbd);}
+.zone-badge.YELLOW{background:var(--hbg);color:var(--hi);border:1px solid var(--hbd);}
+.zone-badge.ORANGE{background:var(--mbg);color:#fb923c;border:1px solid var(--mbd);}
+.zone-badge.RED{background:var(--lbg);color:#f87171;border:1px solid var(--lbd);}
+.submit-area{padding:8px 10px;border-top:1px solid var(--bd);}
+.submit-btn{width:100%;padding:10px;border:none;border-radius:7px;cursor:pointer;background:var(--ac);color:#fff;font-size:.82rem;font-weight:700;}
+.submit-btn:hover{background:var(--acl);}
+.rp{flex:1;display:flex;flex-direction:column;min-width:0;overflow-y:auto;}
+.idle{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--txd);padding:40px 20px;text-align:center;}
+.idle .ic{font-size:2.8rem;opacity:.3;}
+.detail{display:none;padding:16px 20px;gap:16px;flex-direction:column;}
+.dh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;}
+.dh-title{font-size:1rem;font-weight:800;}
+.dh-desc{font-size:.74rem;color:var(--txm);margin-top:2px;}
+.dh-badge{background:var(--sf2);border:1px solid var(--bdl);border-radius:4px;padding:3px 8px;font-size:.64rem;font-weight:700;color:var(--txm);}
+.read-btn{align-self:flex-start;padding:9px 30px;background:var(--ac);color:#fff;border:none;border-radius:6px;font-size:.86rem;font-weight:700;cursor:pointer;}
+.read-btn:hover{background:var(--acl);}
+.db{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;}
+.panel{background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:12px 14px;}
+.sec-lbl{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--txd);margin-bottom:8px;}
+.result{display:none;}
+.zone-box{border-radius:8px;padding:12px 14px;margin-bottom:12px;}
+.zone-box .zt{font-size:1.05rem;font-weight:900;letter-spacing:.04em;}
+.zone-box .zd{font-size:.8rem;margin-top:3px;line-height:1.4;}
+.zone-box.GREEN{background:#16A34A;color:#fff;}
+.zone-box.YELLOW{background:#FACC15;color:#1F2937;}
+.zone-box.ORANGE{background:#EA580C;color:#fff;}
+.zone-box.RED{background:#C0392B;color:#fff;}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:.8rem;padding:6px 0;border-bottom:1px solid var(--bd);}
+.kv .k{color:var(--txm);} .kv .v{font-weight:700;text-align:right;}
+.remarks{margin-top:10px;font-size:.74rem;color:#c9d1d9;line-height:1.5;}
+.remarks li{margin-left:16px;}
+.nextstep{margin-top:12px;font-size:.78rem;background:#0f2a2a;border:1px solid #1f4d4a;border-radius:6px;padding:9px 12px;color:#bfe9e4;line-height:1.45;}
+details.how{margin:4px 20px 20px;background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:10px 14px;font-size:.8rem;line-height:1.6;color:#c9d1d9;}
+details.how summary{cursor:pointer;font-weight:700;color:var(--tx);}
+details.how p{margin-top:8px;}
+details.how table{border-collapse:collapse;margin-top:8px;width:100%;font-size:.76rem;}
+details.how td{border:1px solid var(--bd);padding:5px 8px;vertical-align:top;}
+.foot{font-size:.68rem;color:var(--txd);padding:8px 20px 70px;}
+.proc{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:200;flex-direction:column;align-items:center;justify-content:center;gap:12px;}
+.proc.active{display:flex;}
+.spinner{width:34px;height:34px;border:3px solid var(--bdl);border-top-color:var(--ac);border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:150;align-items:center;justify-content:center;}
+.modal.active{display:flex;}
+.box{background:var(--sf);border:2px dashed var(--ac);border-radius:12px;padding:26px 30px;max-width:460px;width:92%;max-height:92vh;overflow-y:auto;}
+.box h3{font-size:1rem;margin-bottom:6px;}
+.box p{font-size:.76rem;color:var(--txm);margin-bottom:12px;line-height:1.45;}
+.box input[type=text],.box input[type=email],.box select,.box input[type=number]{width:100%;padding:8px 10px;background:#0d1117;border:1px solid #30363d;border-radius:6px;color:#e6edf3;font-size:.82rem;margin-bottom:8px;}
+.box label{display:flex;gap:8px;font-size:.72rem;color:var(--txm);margin:6px 0 12px;line-height:1.4;}
+.up-btn{background:var(--ac);color:#fff;border:none;border-radius:7px;padding:9px 20px;font-size:.8rem;font-weight:700;cursor:pointer;}
+.up-btn:disabled{opacity:.45;cursor:not-allowed;}
+.err{font-size:.72rem;color:#f87171;min-height:1em;margin-top:6px;}
+.close{display:inline-block;margin-left:12px;font-size:.72rem;color:var(--txd);cursor:pointer;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;}
+.dtab{width:100%;border-collapse:collapse;font-size:.76rem;}.dtab td{padding:4px 6px;border-bottom:1px solid var(--bd);}.dtab td:first-child{color:var(--txm);}.dtab td:last-child{text-align:right;font-weight:600;}
+@media(max-width:820px){.main{flex-direction:column;}.lp{width:100%;border-right:none;border-bottom:1px solid var(--bd);}
+.cards{max-height:300px;}.db{grid-template-columns:1fr;}.tb-nav{margin-left:0;}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <img src="../assets/p34/AEGIS_logo_transparent_dark_TM_h144.png" alt="AEGIS™ logo - We Define The Market">
+  <div><div class="brand-name">AEGIS™ DIAGNOSTIC AUGMENTING SYSTEMS · Multi-Morbidity Index · aegishumanai.com</div>
+  <div class="brand-sub">Multi-Morbidity Index · two or more long-term conditions · AEGIS AI ensemble</div></div>
+  <div class="tb-nav"><a href="../project-34-multi-morbidity-index.html">← Case study</a><a href="../index.html#work">All systems</a>
+  <span class="tb-badge">WEB LIVE v0.1 · Desktop App v0.6 · DEMO</span></div>
+</div>
+<div class="hic"><strong>Human in command.</strong> The AI gives a colour for the chance that an adult already lives with two or more long-term conditions; a qualified clinician makes every decision. This is a research demonstration on public survey data &mdash; not a diagnosis and not a medical device.</div>
+<div class="main">
+  <div class="lp">
+    <div class="lp-hdr"><div class="lp-title">Sample adults</div>
+    <div class="lp-sub">10 samples · every colour · click one, then press Read</div></div>
+    <div class="cards" id="cards">
+      <div class="case-card zone-GREEN" id="card-0" onclick="selectCase(0)">
+        <div class="card-icon">HEALTH<br>CHECK</div>
+        <div class="card-body">
+          <div class="card-case">Sample 1</div>
+          <div class="card-title">31-year-old woman</div>
+          <div class="card-desc">BMI 21.5 · HbA1c 4.8% · eGFR 109</div>
+          <div class="card-foot"><span class="zone-badge GREEN">GREEN</span></div>
+        </div>
+      </div>
+      <div class="case-card zone-GREEN" id="card-1" onclick="selectCase(1)">
+        <div class="card-icon">HEALTH<br>CHECK</div>
+        <div class="card-body">
+          <div class="card-case">Sample 2</div>
+          <div class="card-title">30-year-old woman</div>
+          <div class="card-desc">BMI 28.5 · HbA1c 5.3% · eGFR 112</div>
+          <div class="card-foot"><span class="zone-badge GREEN">GREEN</span></div>
+        </div>
+      </div>
+      <div class="case-card zone-GREEN" id="card-2" onclick="selectCase(2)">
+        <div class="card-icon">HEALTH<br>CHECK</div>
+        <div class="card-body">
+          <div class="card-case">Sample 3</div>
+          <div class="card-title">25-year-old man</div>
+          <div class="card-desc">BMI 22.1 · HbA1c 5% · eGFR 92</div>
+          <div class="card-foot"><span class="zone-badge GREEN">GREEN</span></div>
+        </div>
+      </div>
+      <div class="case-card zone-YELLOW" id="card-3" onclick="selectCase(3)">
+        <div class="card-icon">HEALTH<br>CHECK</div>
+        <div class="card-body">
+          <div class="card-case">Sample 4</div>
+          <div class="card-title">65-year-old woman</div>
+          <div class="card-desc">BMI 28.8 · HbA1c 5.1% · eGFR 101</div>
+          <div class="card-foot"><span class="zone-badge YELLOW">YELLOW</span></div>
+        </div>
+      </div>
+      <div class="case-card zone-YELLOW" id="card-4" onclick="selectCase(4)">
+        <div class="card-icon">HEALTH<br>CHECK</div>
+        <div class="card-body">
+          <div class="card-case">Sample 5</div>
+          <div class="card-title">42-year-old man</div>
+          <div class="card-desc">BMI 32.7 · HbA1c 3.9% · eGFR 95</div>
+          <div class="card-foot"><span class="zone-badge YELLOW">YELLOW</span></div>
+        </div>
+      </div>
+      <div class="case-card zone-ORANGE" id="card-5" onclick="selectCase(5)">
+        <div class="card-icon">HEALTH<br>CHECK</div>
+        <div class="card-body">
+          <div class="card-case">Sample 6</div>
+          <div class="card-title">64-year-old woman</div>
+          <div class="card-desc">BMI 28.7 · HbA1c 6.2% · eGFR 98</div>
+          <div class="card-foot"><span class="zone-badge ORANGE">ORANGE</span></div>
+        </div>
+      </div>
+      <div class="case-card zone-ORANGE" id="card-6" onclick="selectCase(6)">
+        <div class="card-icon">HEALTH<br>CHECK</div>
+        <div class="card-body">
+          <div class="card-case">Sample 7</div>
+          <div class="card-title">63-year-old man</div>
+          <div class="card-desc">BMI 27.5 · HbA1c 5.2% · eGFR 82</div>
+          <div class="card-foot"><span class="zone-badge ORANGE">ORANGE</span></div>
+        </div>
+      </div>
+      <div class="case-card zone-ORANGE" id="card-7" onclick="selectCase(7)">
+        <div class="card-icon">HEALTH<br>CHECK</div>
+        <div class="card-body">
+          <div class="card-case">Sample 8</div>
+          <div class="card-title">64-year-old woman</div>
+          <div class="card-desc">BMI 37.5 · HbA1c 5.6% · eGFR 98</div>
+          <div class="card-foot"><span class="zone-badge ORANGE">ORANGE</span></div>
+        </div>
+      </div>
+      <div class="case-card zone-RED" id="card-8" onclick="selectCase(8)">
+        <div class="card-icon">HEALTH<br>CHECK</div>
+        <div class="card-body">
+          <div class="card-case">Sample 9</div>
+          <div class="card-title">74-year-old woman</div>
+          <div class="card-desc">BMI 44.1 · HbA1c 6% · eGFR 61</div>
+          <div class="card-foot"><span class="zone-badge RED">RED</span></div>
+        </div>
+      </div>
+      <div class="case-card zone-RED" id="card-9" onclick="selectCase(9)">
+        <div class="card-icon">HEALTH<br>CHECK</div>
+        <div class="card-body">
+          <div class="card-case">Sample 10</div>
+          <div class="card-title">68-year-old man</div>
+          <div class="card-desc">BMI 28.6 · HbA1c 7.9% · eGFR 52</div>
+          <div class="card-foot"><span class="zone-badge RED">RED</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="submit-area"><button class="submit-btn" onclick="openUpload()">⬆ Send us a case</button></div>
+  </div>
+  <div class="rp">
+    <div class="idle" id="idle"><div class="ic">🩺</div><div>Select a sample adult on the left, then press <strong>Read this case</strong>.</div></div>
+    <div class="detail" id="detail">
+      <div class="dh"><div><div class="dh-title" id="dh-title">—</div><div class="dh-desc" id="dh-desc">—</div></div><span class="dh-badge">SAMPLE</span></div>
+      <button class="read-btn" id="read-btn" onclick="readCase()">Read this case</button>
+      <div class="db">
+        <div class="panel"><div class="sec-lbl">Health-check measurements</div><table class="dtab" id="dtab"></table></div>
+        <div class="panel"><div class="sec-lbl">AEGIS reading</div>
+          <div id="waiting" style="font-size:.8rem;color:var(--txd);">Press <strong>Read this case</strong> to see the result.</div>
+          <div class="result" id="result"></div>
+        </div>
+      </div>
+    </div>
+    <details class="how"><summary>How it works &mdash; and what it does not do</summary>
+      <p><strong>What it reads.</strong> 24 routine health-check measurements of one adult: age and sex, body size, blood pressure and pulse, HbA1c, cholesterol, kidney and liver tests, a full blood count, a urine test and smoking. Only age, sex, HbA1c and creatinine are required. The AEGIS AI ensemble estimates the chance that the person already has <strong>two or more</strong> of eight long-term conditions a doctor has diagnosed &mdash; diabetes, high blood pressure, heart disease, stroke, kidney disease, COPD, cancer and liver disease &mdash; and gives one colour.</p>
+      <table>
+        <tr><td style="color:#4ade80;font-weight:800;">GREEN</td><td>Low: in testing, about 2 in 100 adults like this had two or more conditions. No further action needed for this screen.</td></tr>
+        <tr><td style="color:#FACC15;font-weight:800;">YELLOW</td><td>Watch: about 7 in 100. A check with a doctor is the person&rsquo;s choice.</td></tr>
+        <tr><td style="color:#fb923c;font-weight:800;">ORANGE</td><td>Caution: about 27 in 100. A doctor&rsquo;s review is strongly advised.</td></tr>
+        <tr><td style="color:#f87171;font-weight:800;">RED</td><td>Serious: about 70 in 100. The person must see a doctor.</td></tr>
+      </table>
+      <p><strong>Why GREEN can be trusted here.</strong> AEGIS gives GREEN only when testing proves that fewer than 5 in 100 such people have the condition. Here it was about 2 in 100, and even the cautious upper estimate stayed under 3 in 100. Of the adults in the test group who did have two or more conditions, 98 in 100 were given a colour above GREEN, and 93 in 100 were given ORANGE or RED.</p>
+      <p><strong>How good is it?</strong> On 5,189 US adults from a later survey cycle that the system never saw, it ranked a person with two or more conditions above one without about 88 times in 100 (AUC 0.88). That is useful for screening and follow-up planning &mdash; it is not a diagnosis.</p>
+      <p><strong>Limits.</strong> Trained on US adults (NHANES 2017&ndash;March 2020) and tested on NHANES 2021&ndash;2023; no population outside the US has been tested yet. The conditions are those a doctor had told the person about, so undiagnosed disease is not counted. It works less well for younger adults: at ages 20&ndash;39 it flags only about 1 in 3 of those who have two or more conditions. The samples on this page show the Desktop App&rsquo;s results for the same people; this page itself runs no AI.</p>
+    </details>
+    <div class="foot">Aegis™ is a trade mark application of Dr Loh Kah Meng. Research demonstration only &mdash; not for clinical use. Data: US National Health and Nutrition Examination Survey (NHANES), CDC National Center for Health Statistics.</div>
+  </div>
+</div>
+<div class="proc" id="proc"><div class="spinner"></div><div style="font-size:.8rem;color:var(--txm);">Reading the case…</div></div>
+<div class="modal" id="modal" onclick="if(event.target===this)closeUpload()">
+  <div class="box">
+    <h3>Send us a case</h3>
+    <p>For research and education. The measurements go by email to the AEGIS team; Dr Loh reads them with the AEGIS Desktop App and replies by email. <strong>Do not include the person&rsquo;s name, IC number or any ID.</strong></p>
+    <form id="case-form" action="https://formsubmit.co/61e85a09f4cd056788bd23d6cf953b67" method="POST">
+      <input type="hidden" name="_subject" value="AEGIS Multi-Morbidity Index Submission">
+      <input type="hidden" name="_cc" value="dean.kmloh@gmail.com">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://aegishumanai.com/apps/aegis-multimorbidity-index.html?submitted=1">
+      <input type="hidden" name="_replyto" id="replyToField" value="">
+      <input type="text" id="user-name" name="name" placeholder="Your name" autocomplete="name">
+      <input type="email" id="user-email" name="email" placeholder="Your email (for the reply)" autocomplete="email">
+      <div class="g2">
+        <input type="number" id="f-age" name="age_years" placeholder="Age (years) *" min="18" max="100">
+        <select name="sex" id="f-sex"><option value="">Sex *</option><option>Female</option><option>Male</option></select>
+        <input type="number" id="f-hba1c" name="hba1c_percent" placeholder="HbA1c (%) *" min="3.5" max="17" step="0.1">
+        <input type="number" id="f-creat" name="creatinine_mg_dl" placeholder="Creatinine (mg/dL) *" min="0.2" max="15" step="0.01">
+        <input type="number" name="bmi" placeholder="Body mass index" min="12" max="80" step="0.1">
+        <input type="number" name="waist_cm" placeholder="Waist (cm)" min="40" max="200" step="0.1">
+        <input type="number" name="systolic_bp" placeholder="Systolic BP (mmHg)" min="60" max="260">
+        <input type="number" name="diastolic_bp" placeholder="Diastolic BP (mmHg)" min="30" max="160">
+        <input type="number" name="total_cholesterol_mg_dl" placeholder="Total cholesterol (mg/dL)" min="50" max="600">
+        <input type="number" name="hdl_mg_dl" placeholder="HDL cholesterol (mg/dL)" min="10" max="200">
+        <select name="smoking"><option value="">Smoking</option><option>Never</option><option>Former</option><option>Current</option></select>
+      </div>
+      <input type="text" name="other_measurements" placeholder="Other results (pulse, hs-CRP, ALT, AST, albumin, uric acid, GGT, blood count, urine albumin/creatinine) - optional">
+      <label><input type="checkbox" id="consent" onchange="checkReady()"> I have removed every personal detail and understand this is a research demonstration, not a diagnosis.</label>
+      <button type="button" class="up-btn" id="send-btn" onclick="sendCase()" disabled style="background:#16A34A;">▶ Send</button>
+      <span class="close" onclick="closeUpload()">✕ Cancel</span>
+      <div class="err" id="err"></div>
+    </form>
+  </div>
+</div>
+<script>
+const CASES=[{"id": 0, "title": "31-year-old woman", "short": "BMI 21.5 · HbA1c 4.8% · eGFR 109", "zone": "GREEN", "details": [["Age (years)", "31"], ["Sex", "Female"], ["Income to poverty ratio", "5"], ["Body mass index (kg/m2)", "21.5"], ["Waist (cm)", "77.7"], ["Systolic blood pressure (mmHg)", "105"], ["Diastolic blood pressure (mmHg)", "69.33"], ["Pulse (beats/min)", "63.67"], ["HbA1c (%)", "4.8"], ["Total cholesterol (mg/dL)", "150"], ["HDL cholesterol (mg/dL)", "64"], ["hs-CRP (mg/L)", "0.22"], ["Creatinine (mg/dL)", "0.75"], ["Urine albumin/creatinine (mg/g)", "4.65"], ["ALT (U/L)", "8"], ["AST (U/L)", "16"], ["Albumin (g/dL)", "4.1"], ["Uric acid (mg/dL)", "4.6"], ["GGT (U/L)", "8"], ["White cells (x1000/uL)", "3.4"], ["Haemoglobin (g/dL)", "13.2"], ["Platelets (x1000/uL)", "173"], ["RDW (%)", "12.2"], ["Smoking", "Never"], ["eGFR, computed (mL/min/1.73m2)", "109"]], "remarks": []}, {"id": 1, "title": "30-year-old woman", "short": "BMI 28.5 · HbA1c 5.3% · eGFR 112", "zone": "GREEN", "details": [["Age (years)", "30"], ["Sex", "Female"], ["Income to poverty ratio", "5"], ["Body mass index (kg/m2)", "28.5"], ["Waist (cm)", "90.5"], ["Systolic blood pressure (mmHg)", "111.7"], ["Diastolic blood pressure (mmHg)", "68.67"], ["Pulse (beats/min)", "60.33"], ["HbA1c (%)", "5.3"], ["Total cholesterol (mg/dL)", "164"], ["HDL cholesterol (mg/dL)", "41"], ["hs-CRP (mg/L)", "1.36"], ["Creatinine (mg/dL)", "0.74"], ["Urine albumin/creatinine (mg/g)", "10"], ["ALT (U/L)", "27"], ["AST (U/L)", "23"], ["Albumin (g/dL)", "3.8"], ["Uric acid (mg/dL)", "4.8"], ["GGT (U/L)", "24"], ["White cells (x1000/uL)", "6"], ["Haemoglobin (g/dL)", "13.4"], ["Platelets (x1000/uL)", "234"], ["RDW (%)", "13.1"], ["Smoking", "Never"], ["eGFR, computed (mL/min/1.73m2)", "112"]], "remarks": []}, {"id": 2, "title": "25-year-old man", "short": "BMI 22.1 · HbA1c 5% · eGFR 92", "zone": "GREEN", "details": [["Age (years)", "25"], ["Sex", "Male"], ["Income to poverty ratio", "1.59"], ["Body mass index (kg/m2)", "22.1"], ["Waist (cm)", "79.5"], ["Systolic blood pressure (mmHg)", "not measured"], ["Diastolic blood pressure (mmHg)", "not measured"], ["Pulse (beats/min)", "not measured"], ["HbA1c (%)", "5"], ["Total cholesterol (mg/dL)", "131"], ["HDL cholesterol (mg/dL)", "59"], ["hs-CRP (mg/L)", "0.25"], ["Creatinine (mg/dL)", "1.14"], ["Urine albumin/creatinine (mg/g)", "5.53"], ["ALT (U/L)", "16"], ["AST (U/L)", "23"], ["Albumin (g/dL)", "4"], ["Uric acid (mg/dL)", "5.2"], ["GGT (U/L)", "10"], ["White cells (x1000/uL)", "5.7"], ["Haemoglobin (g/dL)", "15.6"], ["Platelets (x1000/uL)", "260"], ["RDW (%)", "13.6"], ["Smoking", "Never"], ["eGFR, computed (mL/min/1.73m2)", "92"]], "remarks": ["Not measured, so the AEGIS AI ensemble used typical values: Systolic blood pressure, Diastolic blood pressure, Pulse."]}, {"id": 3, "title": "65-year-old woman", "short": "BMI 28.8 · HbA1c 5.1% · eGFR 101", "zone": "YELLOW", "details": [["Age (years)", "65"], ["Sex", "Female"], ["Income to poverty ratio", "5"], ["Body mass index (kg/m2)", "28.8"], ["Waist (cm)", "107"], ["Systolic blood pressure (mmHg)", "119"], ["Diastolic blood pressure (mmHg)", "73"], ["Pulse (beats/min)", "75.33"], ["HbA1c (%)", "5.1"], ["Total cholesterol (mg/dL)", "216"], ["HDL cholesterol (mg/dL)", "66"], ["hs-CRP (mg/L)", "1.68"], ["Creatinine (mg/dL)", "0.56"], ["Urine albumin/creatinine (mg/g)", "9.54"], ["ALT (U/L)", "20"], ["AST (U/L)", "18"], ["Albumin (g/dL)", "4.1"], ["Uric acid (mg/dL)", "4.6"], ["GGT (U/L)", "12"], ["White cells (x1000/uL)", "4.2"], ["Haemoglobin (g/dL)", "13.5"], ["Platelets (x1000/uL)", "227"], ["RDW (%)", "13.4"], ["Smoking", "Never"], ["eGFR, computed (mL/min/1.73m2)", "101"]], "remarks": []}, {"id": 4, "title": "42-year-old man", "short": "BMI 32.7 · HbA1c 3.9% · eGFR 95", "zone": "YELLOW", "details": [["Age (years)", "42"], ["Sex", "Male"], ["Income to poverty ratio", "1.61"], ["Body mass index (kg/m2)", "32.7"], ["Waist (cm)", "113.4"], ["Systolic blood pressure (mmHg)", "118.7"], ["Diastolic blood pressure (mmHg)", "72"], ["Pulse (beats/min)", "73"], ["HbA1c (%)", "3.9"], ["Total cholesterol (mg/dL)", "158"], ["HDL cholesterol (mg/dL)", "35"], ["hs-CRP (mg/L)", "3.76"], ["Creatinine (mg/dL)", "1.01"], ["Urine albumin/creatinine (mg/g)", "5.89"], ["ALT (U/L)", "31"], ["AST (U/L)", "20"], ["Albumin (g/dL)", "4.2"], ["Uric acid (mg/dL)", "5.4"], ["GGT (U/L)", "21"], ["White cells (x1000/uL)", "7.9"], ["Haemoglobin (g/dL)", "15.1"], ["Platelets (x1000/uL)", "273"], ["RDW (%)", "13.9"], ["Smoking", "Current"], ["eGFR, computed (mL/min/1.73m2)", "95"]], "remarks": ["The reading is close to a colour line, so the higher colour is shown (the safer choice)."]}, {"id": 5, "title": "64-year-old woman", "short": "BMI 28.7 · HbA1c 6.2% · eGFR 98", "zone": "ORANGE", "details": [["Age (years)", "64"], ["Sex", "Female"], ["Income to poverty ratio", "3.96"], ["Body mass index (kg/m2)", "28.7"], ["Waist (cm)", "108"], ["Systolic blood pressure (mmHg)", "138"], ["Diastolic blood pressure (mmHg)", "63"], ["Pulse (beats/min)", "56.67"], ["HbA1c (%)", "6.2"], ["Total cholesterol (mg/dL)", "236"], ["HDL cholesterol (mg/dL)", "39"], ["hs-CRP (mg/L)", "8.02"], ["Creatinine (mg/dL)", "0.65"], ["Urine albumin/creatinine (mg/g)", "5.76"], ["ALT (U/L)", "44"], ["AST (U/L)", "25"], ["Albumin (g/dL)", "4"], ["Uric acid (mg/dL)", "5"], ["GGT (U/L)", "145"], ["White cells (x1000/uL)", "5.7"], ["Haemoglobin (g/dL)", "13.2"], ["Platelets (x1000/uL)", "193"], ["RDW (%)", "14.2"], ["Smoking", "Never"], ["eGFR, computed (mL/min/1.73m2)", "98"]], "remarks": []}, {"id": 6, "title": "63-year-old man", "short": "BMI 27.5 · HbA1c 5.2% · eGFR 82", "zone": "ORANGE", "details": [["Age (years)", "63"], ["Sex", "Male"], ["Income to poverty ratio", "3.75"], ["Body mass index (kg/m2)", "27.5"], ["Waist (cm)", "105.4"], ["Systolic blood pressure (mmHg)", "124.3"], ["Diastolic blood pressure (mmHg)", "83"], ["Pulse (beats/min)", "74"], ["HbA1c (%)", "5.2"], ["Total cholesterol (mg/dL)", "176"], ["HDL cholesterol (mg/dL)", "57"], ["hs-CRP (mg/L)", "3.2"], ["Creatinine (mg/dL)", "1.03"], ["Urine albumin/creatinine (mg/g)", "24.82"], ["ALT (U/L)", "21"], ["AST (U/L)", "21"], ["Albumin (g/dL)", "4.1"], ["Uric acid (mg/dL)", "4.8"], ["GGT (U/L)", "64"], ["White cells (x1000/uL)", "4.8"], ["Haemoglobin (g/dL)", "13.7"], ["Platelets (x1000/uL)", "211"], ["RDW (%)", "13.9"], ["Smoking", "Never"], ["eGFR, computed (mL/min/1.73m2)", "82"]], "remarks": ["The reading is close to a colour line, so the higher colour is shown (the safer choice)."]}, {"id": 7, "title": "64-year-old woman", "short": "BMI 37.5 · HbA1c 5.6% · eGFR 98", "zone": "ORANGE", "details": [["Age (years)", "64"], ["Sex", "Female"], ["Income to poverty ratio", "not measured"], ["Body mass index (kg/m2)", "37.5"], ["Waist (cm)", "102.3"], ["Systolic blood pressure (mmHg)", "163.3"], ["Diastolic blood pressure (mmHg)", "98.67"], ["Pulse (beats/min)", "90"], ["HbA1c (%)", "5.6"], ["Total cholesterol (mg/dL)", "175"], ["HDL cholesterol (mg/dL)", "62"], ["hs-CRP (mg/L)", "2.4"], ["Creatinine (mg/dL)", "0.66"], ["Urine albumin/creatinine (mg/g)", "16.4"], ["ALT (U/L)", "8"], ["AST (U/L)", "14"], ["Albumin (g/dL)", "3.9"], ["Uric acid (mg/dL)", "5.3"], ["GGT (U/L)", "17"], ["White cells (x1000/uL)", "7.6"], ["Haemoglobin (g/dL)", "12"], ["Platelets (x1000/uL)", "297"], ["RDW (%)", "14.4"], ["Smoking", "Never"], ["eGFR, computed (mL/min/1.73m2)", "98"]], "remarks": ["Not measured, so the AEGIS AI ensemble used typical values: Income to poverty ratio."]}, {"id": 8, "title": "74-year-old woman", "short": "BMI 44.1 · HbA1c 6% · eGFR 61", "zone": "RED", "details": [["Age (years)", "74"], ["Sex", "Female"], ["Income to poverty ratio", "1.37"], ["Body mass index (kg/m2)", "44.1"], ["Waist (cm)", "118"], ["Systolic blood pressure (mmHg)", "105"], ["Diastolic blood pressure (mmHg)", "62.33"], ["Pulse (beats/min)", "73"], ["HbA1c (%)", "6"], ["Total cholesterol (mg/dL)", "234"], ["HDL cholesterol (mg/dL)", "53"], ["hs-CRP (mg/L)", "17.39"], ["Creatinine (mg/dL)", "0.98"], ["Urine albumin/creatinine (mg/g)", "6.25"], ["ALT (U/L)", "14"], ["AST (U/L)", "17"], ["Albumin (g/dL)", "4"], ["Uric acid (mg/dL)", "6.8"], ["GGT (U/L)", "17"], ["White cells (x1000/uL)", "7.4"], ["Haemoglobin (g/dL)", "12.5"], ["Platelets (x1000/uL)", "288"], ["RDW (%)", "14.1"], ["Smoking", "Never"], ["eGFR, computed (mL/min/1.73m2)", "61"]], "remarks": []}, {"id": 9, "title": "68-year-old man", "short": "BMI 28.6 · HbA1c 7.9% · eGFR 52", "zone": "RED", "details": [["Age (years)", "68"], ["Sex", "Male"], ["Income to poverty ratio", "4.06"], ["Body mass index (kg/m2)", "28.6"], ["Waist (cm)", "109.6"], ["Systolic blood pressure (mmHg)", "105.7"], ["Diastolic blood pressure (mmHg)", "73.67"], ["Pulse (beats/min)", "84.33"], ["HbA1c (%)", "7.9"], ["Total cholesterol (mg/dL)", "120"], ["HDL cholesterol (mg/dL)", "34"], ["hs-CRP (mg/L)", "3.95"], ["Creatinine (mg/dL)", "1.46"], ["Urine albumin/creatinine (mg/g)", "10.86"], ["ALT (U/L)", "18"], ["AST (U/L)", "19"], ["Albumin (g/dL)", "4.4"], ["Uric acid (mg/dL)", "7.4"], ["GGT (U/L)", "19"], ["White cells (x1000/uL)", "7.3"], ["Haemoglobin (g/dL)", "11.4"], ["Platelets (x1000/uL)", "321"], ["RDW (%)", "19.5"], ["Smoking", "Former"], ["eGFR, computed (mL/min/1.73m2)", "52"]], "remarks": []}];
+const ZTITLE={"GREEN":"GREEN — Low","YELLOW":"YELLOW — Watch","ORANGE":"ORANGE — Caution","RED":"RED — Serious"};
+const ZRISK={"GREEN":"about 2 in 100 had two or more long-term conditions","YELLOW":"about 7 in 100 had two or more long-term conditions","ORANGE":"about 27 in 100 had two or more long-term conditions","RED":"about 70 in 100 had two or more long-term conditions"};
+const ZDO={"GREEN":"Low chance of two or more long-term conditions. No further action needed for this screen.","YELLOW":"Watch. A check with a doctor is the person's choice.","ORANGE":"Caution. A doctor's review is strongly advised.","RED":"Two or more long-term conditions are likely. The person must see a doctor."};
+let cur=null;
+function esc(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));}
+function selectCase(id){
+  document.querySelectorAll('.case-card').forEach(e=>e.classList.remove('selected'));
+  document.getElementById('card-'+id).classList.add('selected');
+  const c=CASES[id]; cur=id;
+  document.getElementById('idle').style.display='none';
+  document.getElementById('detail').style.display='flex';
+  document.getElementById('dh-title').textContent=c.title;
+  document.getElementById('dh-desc').textContent=c.short;
+  document.getElementById('dtab').innerHTML=c.details.map(d=>'<tr><td>'+esc(d[0])+'</td><td>'+esc(d[1])+'</td></tr>').join('');
+  document.getElementById('result').style.display='none';
+  document.getElementById('waiting').style.display='block';
+  if(window.innerWidth<820){document.getElementById('detail').scrollIntoView({behavior:'smooth'});}
+}
+function readCase(){
+  if(cur===null)return; const c=CASES[cur];
+  document.getElementById('proc').classList.add('active');
+  setTimeout(function(){
+    document.getElementById('proc').classList.remove('active');
+    let h='<div class="zone-box '+c.zone+'"><div class="zt">'+ZTITLE[c.zone]+'</div><div class="zd">'+esc(ZDO[c.zone])+'</div></div>';
+    h+='<div class="kv"><span class="k">Adults like this in testing</span><span class="v">'+esc(ZRISK[c.zone])+'</span></div>';
+    h+='<div class="kv" style="border-bottom:none"><span class="k">Counted conditions</span><span class="v">8 doctor-diagnosed long-term conditions</span></div>';
+    if(c.remarks.length){h+='<ul class="remarks">'+c.remarks.map(r=>'<li>'+esc(r)+'</li>').join('')+'</ul>';}
+    h+='<div class="nextstep"><strong>What to do:</strong> '+esc(ZDO[c.zone])+' The clinician decides.</div>';
+    const r=document.getElementById('result'); r.innerHTML=h; r.style.display='block';
+    document.getElementById('waiting').style.display='none';
+  },1200);
+}
+function openUpload(){document.getElementById('modal').classList.add('active');}
+function closeUpload(){document.getElementById('modal').classList.remove('active');}
+function checkReady(){document.getElementById('send-btn').disabled=!document.getElementById('consent').checked;}
+function sendCase(){const n=document.getElementById('user-name').value.trim(),m=document.getElementById('user-email').value.trim(),er=document.getElementById('err');
+  const a=parseFloat(document.getElementById('f-age').value), hb=parseFloat(document.getElementById('f-hba1c').value), cr=parseFloat(document.getElementById('f-creat').value);
+  er.style.color='';
+  if(!n){er.textContent='Please enter your name.';return;}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){er.textContent='Please enter a valid email.';return;}
+  if(!(a>=18&&a<=100)){er.textContent='Please enter an age between 18 and 100.';return;}
+  if(!document.getElementById('f-sex').value){er.textContent='Please choose the sex.';return;}
+  if(!(hb>=3.5&&hb<=17)){er.textContent='Please enter HbA1c between 3.5 and 17 %.';return;}
+  if(!(cr>=0.2&&cr<=15)){er.textContent='Please enter creatinine between 0.2 and 15 mg/dL.';return;}
+  if(!document.getElementById('consent').checked){er.textContent='Please tick the consent box.';return;}
+  document.getElementById('replyToField').value=m; const sb=document.getElementById('send-btn'), fm=document.getElementById('case-form'); sb.disabled=true; sb.textContent='Sending…'; er.style.color='#7fd3c7'; er.textContent='Sending your case - please wait a few seconds.';
+  const fd=new FormData(fm), d=new Date(), z=function(x){return String(x).padStart(2,'0');};
+  const ref='MMI-'+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'-'+z(d.getHours())+z(d.getMinutes())+z(d.getSeconds())+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+  fd.append('case_reference',ref);
+  const url=fm.action.replace('formsubmit.co/','formsubmit.co/ajax/'), TRIES=3;
+  const fail=function(msg){ sb.disabled=false; sb.textContent='▶ Send'; er.style.color=''; er.textContent='Sorry, the case could not be sent ('+(msg||'mail service busy')+'). Please try again in a few minutes.'; };
+  const attempt=function(k){
+    fetch(url,{method:'POST',headers:{'Accept':'application/json'},body:fd})
+     .then(function(r){return r.json();})
+     .then(function(j){ if(j&&(j.success===true||j.success==='true')){ location.href=location.pathname+'?submitted=1'; }
+       else if(k<TRIES){ er.textContent='The mail service is slow - still sending, please wait (try '+(k+1)+' of '+TRIES+').'; setTimeout(function(){attempt(k+1);},6000); }
+       else { fail(j&&j.message); } })
+     .catch(function(){ if(k<TRIES){ er.textContent='The mail service is slow - still sending, please wait (try '+(k+1)+' of '+TRIES+').'; setTimeout(function(){attempt(k+1);},6000); } else { fail(); } });
+  };
+  attempt(1);}
+(function(){if(new URLSearchParams(location.search).get('submitted')==='1'){window.addEventListener('DOMContentLoaded',function(){
+  const p=document.getElementById('proc');p.innerHTML='<div style="background:#161b22;border:1px solid #21262d;border-radius:12px;padding:30px 34px;max-width:420px;text-align:center;"><div style="width:56px;height:56px;margin:0 auto 12px;border-radius:50%;background:#16A34A;display:flex;align-items:center;justify-content:center;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div style="font-size:1rem;font-weight:700;color:#3ba8a0;margin-bottom:8px;">Submission received</div><div style="font-size:.84rem;color:#8b949e;margin-bottom:16px;">Thank you. The measurements have reached the AEGIS team. Dr Loh will read them with the AEGIS Desktop App and reply by email.</div><button onclick="var p=document.getElementById(\'proc\');p.classList.remove(\'active\');history.replaceState(null,\'\',location.pathname);location.reload();" style="padding:8px 26px;background:#2E8B84;color:#fff;border:none;border-radius:6px;font-weight:700;cursor:pointer;">Close</button></div>';p.classList.add('active');});}})();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E5ZR5LF113"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-E5ZR5LF113');</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token":"7d3dc3aee49c49ea96443ed061a43e02"}'></script>
+<a href="/subscribe" id="aegis-sub-btn" aria-label="Subscribe for new AEGIS app alerts" style="position:fixed;right:18px;bottom:18px;z-index:99999;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#c9a24b,#b28c33);color:#0f1720;font-weight:700;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;padding:11px 16px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.18);line-height:1"><span style="font-size:15px">&#128235;</span> Get new-app alerts</a>
+</body>
+</html>
