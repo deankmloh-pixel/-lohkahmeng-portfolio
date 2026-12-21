@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AEGIS™ Chest X-ray Station · 14-Finding Second Reader</title>
+<meta name="description" content="AEGIS Chest X-ray Station: try 12 sample chest X-rays and see the four-colour reading of 14 common findings, including the safety checks that refuse a film that is not an upright front-view chest X-ray. Human in command. Research demo, not a diagnosis.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{--bg:#0d1117;--sf:#161b22;--sf2:#1c2128;--bd:#21262d;--bdl:#30363d;--tx:#e6edf3;--txm:#8b949e;--txd:#6e7681;
+--ac:#2E8B84;--acl:#3ba8a0;--vr:#16A34A;--hi:#FACC15;--mi:#EA580C;--lo:#C0392B;--rf:#6b7280;
+--vbg:#0d2e14;--vbd:#1a4d22;--hbg:#2d2600;--hbd:#6b5a00;--mbg:#2d1400;--mbd:#7a3200;--lbg:#2d0a0a;--lbd:#7a1a1a;--rbg:#1f2328;--rbd:#4b5563;}
+html,body{height:100%;font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--tx);}
+body{display:flex;flex-direction:column;min-height:100vh;}
+.topbar{background:#0f1f3d;border-bottom:2px solid #c9a24b;display:flex;align-items:center;gap:12px;padding:8px 18px;flex-wrap:wrap;}
+.topbar img{height:72px;width:auto;flex-shrink:0;}
+.brand-name{font-size:.86rem;font-weight:800;letter-spacing:.06em;color:#fff;}
+.brand-sub{font-size:.66rem;color:#c9d4e3;}
+.tb-nav{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:.72rem;}
+.tb-nav a{color:#c9d4e3;text-decoration:none;}.tb-nav a:hover{color:#fff;}
+.tb-send{background:#16A34A;color:#fff;border:none;border-radius:6px;padding:6px 12px;font-size:.72rem;font-weight:700;cursor:pointer;}
+.tb-send:hover{background:#15803d;}
+.flist{margin-top:8px;}
+.frow{display:flex;align-items:center;gap:8px;font-size:.78rem;padding:3px 0;border-bottom:1px solid var(--bd);}
+.frow .zone-badge{min-width:62px;text-align:center;}
+.frow .fn{flex:1;}
+.frow .fb{color:var(--txm);font-size:.72rem;}
+.tb-badge{background:#132a52;border:1px solid #33507f;border-radius:4px;padding:3px 9px;font-size:.64rem;font-weight:700;color:#c9d4e3;}
+.hic{background:#0f2a2a;border-bottom:1px solid #1f4d4a;color:#bfe9e4;font-size:.78rem;padding:8px 18px;line-height:1.45;}
+.hic strong{color:#fff;}
+.main{display:flex;flex:1;min-height:0;}
+.lp{width:360px;flex-shrink:0;background:var(--sf);border-right:1px solid var(--bd);display:flex;flex-direction:column;}
+.lp-hdr{padding:12px 14px 9px;border-bottom:1px solid var(--bd);}
+.lp-title{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--txm);}
+.lp-sub{font-size:.68rem;color:var(--txd);margin-top:2px;}
+.cards{flex:1;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:6px;max-height:calc(100vh - 210px);}
+.case-card{display:flex;flex-shrink:0;background:var(--sf2);border:1px solid var(--bd);border-radius:8px;cursor:pointer;overflow:hidden;transition:border-color .15s;}
+.case-card:hover{border-color:var(--acl);}
+.case-card.selected.zone-verified{border-color:var(--vr);background:var(--vbg);}
+.case-card.selected.zone-high{border-color:var(--hi);background:var(--hbg);}
+.case-card.selected.zone-mid{border-color:var(--mi);background:var(--mbg);}
+.case-card.selected.zone-low{border-color:var(--lo);background:var(--lbg);}
+.case-card.selected.zone-ref{border-color:var(--rf);background:var(--rbg);}
+.card-img-wrap{width:96px;height:64px;flex-shrink:0;background:#000;}
+.card-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;}
+.card-body{flex:1;padding:6px 10px;min-width:0;}
+.card-case{font-size:.58rem;font-weight:600;color:var(--txd);text-transform:uppercase;letter-spacing:.06em;}
+.card-title{font-size:.78rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.card-desc{font-size:.65rem;color:var(--txm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.card-foot{margin-top:3px;}
+.zone-badge{font-size:.56rem;font-weight:800;letter-spacing:.05em;padding:2px 6px;border-radius:3px;}
+.zone-badge.verified{background:var(--vbg);color:#4ade80;border:1px solid var(--vbd);}
+.zone-badge.high{background:var(--hbg);color:var(--hi);border:1px solid var(--hbd);}
+.zone-badge.mid{background:var(--mbg);color:#fb923c;border:1px solid var(--mbd);}
+.zone-badge.low{background:var(--lbg);color:#f87171;border:1px solid var(--lbd);}
+.zone-badge.ref{background:var(--rbg);color:#d1d5db;border:1px solid var(--rbd);}
+.submit-area{padding:8px 10px;border-top:1px solid var(--bd);}
+.submit-btn{width:100%;padding:10px;border:none;border-radius:7px;cursor:pointer;background:var(--ac);color:#fff;font-size:.82rem;font-weight:700;}
+.submit-btn:hover{background:var(--acl);}
+.rp{flex:1;display:flex;flex-direction:column;min-width:0;overflow-y:auto;}
+.idle{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--txd);padding:40px 20px;text-align:center;}
+.idle .ic{font-size:2.8rem;opacity:.3;}
+.detail{display:none;padding:16px 20px;gap:16px;flex-direction:column;}
+.dh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;}
+.dh-title{font-size:1rem;font-weight:800;}
+.dh-desc{font-size:.74rem;color:var(--txm);margin-top:2px;}
+.dh-badge{background:var(--sf2);border:1px solid var(--bdl);border-radius:4px;padding:3px 8px;font-size:.64rem;font-weight:700;color:var(--txm);}
+.read-btn{align-self:flex-start;padding:9px 30px;background:var(--ac);color:#fff;border:none;border-radius:6px;font-size:.86rem;font-weight:700;cursor:pointer;}
+.read-btn:hover{background:var(--acl);}
+.db{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;}
+.panel{background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:12px 14px;}
+.sec-lbl{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--txd);margin-bottom:8px;}
+.film{background:#000;border-radius:5px;display:flex;align-items:center;justify-content:center;min-height:260px;}
+.film img{max-width:100%;max-height:420px;display:block;}
+.result{display:none;}
+.zone-box{border-radius:8px;padding:12px 14px;margin-bottom:12px;}
+.zone-box .zt{font-size:1.05rem;font-weight:900;letter-spacing:.04em;}
+.zone-box .zd{font-size:.8rem;margin-top:3px;line-height:1.4;}
+.zone-box.verified{background:#16A34A;color:#fff;}
+.zone-box.high{background:#FACC15;color:#1F2937;}
+.zone-box.mid{background:#EA580C;color:#fff;}
+.zone-box.low{background:#C0392B;color:#fff;}
+.zone-box.ref{background:#4b5563;color:#fff;}
+.kv{display:flex;justify-content:space-between;font-size:.8rem;padding:6px 0;border-bottom:1px solid var(--bd);}
+.kv .k{color:var(--txm);} .kv .v{font-weight:700;text-align:right;}
+.bar{height:6px;background:var(--bd);border-radius:3px;margin:6px 0 2px;overflow:hidden;}
+.bar i{display:block;height:6px;border-radius:3px;transition:width .8s cubic-bezier(.4,0,.2,1);}
+.remarks{margin-top:10px;font-size:.74rem;color:#c9d1d9;line-height:1.5;}
+.remarks li{margin-left:16px;}
+.nextstep{margin-top:12px;font-size:.78rem;background:#0f2a2a;border:1px solid #1f4d4a;border-radius:6px;padding:9px 12px;color:#bfe9e4;line-height:1.45;}
+details.how{margin:4px 20px 20px;background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:10px 14px;font-size:.8rem;line-height:1.6;color:#c9d1d9;}
+details.how summary{cursor:pointer;font-weight:700;color:var(--tx);}
+details.how p{margin-top:8px;}
+details.how table{border-collapse:collapse;margin-top:8px;width:100%;font-size:.76rem;}
+details.how td{border:1px solid var(--bd);padding:5px 8px;vertical-align:top;}
+.foot{font-size:.68rem;color:var(--txd);padding:8px 20px 70px;}
+.proc{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:200;flex-direction:column;align-items:center;justify-content:center;gap:12px;}
+.proc.active{display:flex;}
+.spinner{width:34px;height:34px;border:3px solid var(--bdl);border-top-color:var(--ac);border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:150;align-items:center;justify-content:center;}
+.modal.active{display:flex;}
+.box{background:var(--sf);border:2px dashed var(--ac);border-radius:12px;padding:26px 30px;max-width:440px;width:92%;}
+.box h3{font-size:1rem;margin-bottom:6px;}
+.box p{font-size:.76rem;color:var(--txm);margin-bottom:12px;line-height:1.45;}
+.box input[type=text],.box input[type=email]{width:100%;padding:9px 12px;background:#0d1117;border:1px solid #30363d;border-radius:6px;color:#e6edf3;font-size:.86rem;margin-bottom:10px;}
+.box label{display:flex;gap:8px;font-size:.72rem;color:var(--txm);margin:6px 0 12px;line-height:1.4;}
+.up-btn{background:var(--ac);color:#fff;border:none;border-radius:7px;padding:9px 20px;font-size:.8rem;font-weight:700;cursor:pointer;}
+.up-btn:disabled{opacity:.45;cursor:not-allowed;}
+.fname{font-size:.72rem;color:var(--acl);margin:8px 0;min-height:1em;}
+.err{font-size:.72rem;color:#f87171;min-height:1em;margin-top:6px;}
+.close{display:inline-block;margin-left:12px;font-size:.72rem;color:var(--txd);cursor:pointer;}
+@media(max-width:820px){.main{flex-direction:column;}.lp{width:100%;border-right:none;border-bottom:1px solid var(--bd);}
+.cards{max-height:300px;}.db{grid-template-columns:1fr;}.tb-nav{margin-left:0;}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <img src="../assets/p31/AEGIS_logo_transparent_dark_TM_h144.png" alt="AEGIS™ logo - We Define The Market">
+  <div><div class="brand-name">AEGIS™ DIAGNOSTIC AUGMENTING SYSTEMS · Chest X-ray Station · aegishumanai.com</div>
+  <div class="brand-sub">Chest X-ray Station · 14 findings · second reader · AEGIS AI ensemble</div></div>
+  <div class="tb-nav"><button class="tb-send" onclick="openUpload()">✉ Send us a chest X-ray</button><a href="../project-31-chest-xray.html">← Case study</a><a href="../index.html#work">All systems</a>
+  <span class="tb-badge">WEB LIVE v0.1 · Desktop App v0.6 · DEMO</span></div>
+</div>
+<div class="hic"><strong>Human in command.</strong> The AI gives each finding a colour and the whole film one colour; a qualified clinician makes every decision. This is a research demonstration on public research films &mdash; not a diagnosis and not a medical device.</div>
+<div class="main">
+  <div class="lp">
+    <div class="lp-hdr"><div class="lp-title">Sample chest X-rays</div>
+    <div class="lp-sub">12 samples · YELLOW, ORANGE, RED + 4 films the system must refuse · click one, then press Read</div></div>
+    <div class="cards" id="cards">
+      <div class="case-card zone-high" id="card-0" onclick="selectCase(0)">
+        <div class="card-img-wrap"><img src="../assets/p31/YELLOW_a_NIH_NoFinding.jpg" alt="NIH film labelled &quot;No Finding&quot;" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-case">Sample 1</div>
+          <div class="card-title">NIH film labelled &quot;No Finding&quot;</div>
+          <div class="card-desc">5 findings ORANGE, none RED</div>
+          <div class="card-foot"><span class="zone-badge high">YELLOW</span></div>
+        </div>
+      </div>
+      <div class="case-card zone-high" id="card-1" onclick="selectCase(1)">
+        <div class="card-img-wrap"><img src="../assets/p31/YELLOW_b_NIH_NoFinding.jpg" alt="NIH film labelled &quot;No Finding&quot;" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-case">Sample 2</div>
+          <div class="card-title">NIH film labelled &quot;No Finding&quot;</div>
+          <div class="card-desc">2 findings ORANGE, none RED</div>
+          <div class="card-foot"><span class="zone-badge high">YELLOW</span></div>
+        </div>
+      </div>
+      <div class="case-card zone-mid" id="card-2" onclick="selectCase(2)">
+        <div class="card-img-wrap"><img src="../assets/p31/ORANGE_c_NIH_Effusion.jpg" alt="NIH film labelled effusion" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-case">Sample 3</div>
+          <div class="card-title">NIH film labelled effusion</div>
+          <div class="card-desc">1 finding RED, 9 ORANGE</div>
+          <div class="card-foot"><span class="zone-badge mid">ORANGE</span></div>
+        </div>
+      </div>
+      <div class="case-card zone-mid" id="card-3" onclick="selectCase(3)">
+        <div class="card-img-wrap"><img src="../assets/p31/ORANGE_d_NIH_Mass.jpg" alt="NIH film labelled mass" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-case">Sample 4</div>
+          <div class="card-title">NIH film labelled mass</div>
+          <div class="card-desc">1 finding RED, 8 ORANGE</div>
+          <div class="card-foot"><span class="zone-badge mid">ORANGE</span></div>
+        </div>
+      </div>
+      <div class="case-card zone-low" id="card-4" onclick="selectCase(4)">
+        <div class="card-img-wrap"><img src="../assets/p31/RED_a_NIH_Emphysema.jpg" alt="NIH film labelled emphysema" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-case">Sample 5</div>
+          <div class="card-title">NIH film labelled emphysema</div>
+          <div class="card-desc">4 findings RED, 6 ORANGE</div>
+          <div class="card-foot"><span class="zone-badge low">RED</span></div>
+        </div>
+      </div>
+      <div class="case-card zone-low" id="card-5" onclick="selectCase(5)">
+        <div class="card-img-wrap"><img src="../assets/p31/RED_b_NIH_Consolidation.jpg" alt="NIH film labelled consolidation" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-case">Sample 6</div>
+          <div class="card-title">NIH film labelled consolidation</div>
+          <div class="card-desc">7 findings RED, 5 ORANGE</div>
+          <div class="card-foot"><span class="zone-badge low">RED</span></div>
+        </div>
+      </div>
+      <div class="case-card zone-low" id="card-6" onclick="selectCase(6)">
+        <div class="card-img-wrap"><img src="../assets/p31/RED_c_NIH_Effusion_Pneumothorax.jpg" alt="NIH film labelled effusion + pneumothorax" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-case">Sample 7</div>
+          <div class="card-title">NIH film labelled effusion + pneumothorax</div>
+          <div class="card-desc">5 findings RED, 7 ORANGE</div>
+          <div class="card-foot"><span class="zone-badge low">RED</span></div>
+        </div>
+      </div>
+      <div class="case-card zone-low" id="card-7" onclick="selectCase(7)">
+        <div class="card-img-wrap"><img src="../assets/p31/RED_d_NIH_Effusion.jpg" alt="NIH film labelled effusion" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-case">Sample 8</div>
+          <div class="card-title">NIH film labelled effusion</div>
+          <div class="card-desc">5 findings RED, 5 ORANGE</div>
+          <div class="card-foot"><span class="zone-badge low">RED</span></div>
+        </div>
+      </div>
+      <div class="case-card zone-ref" id="card-8" onclick="selectCase(8)">
+        <div class="card-img-wrap"><img src="../assets/p31/REFUSED_chest_turned_sideways.jpg" alt="Chest film turned sideways" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-case">Sample 9</div>
+          <div class="card-title">Chest film turned sideways</div>
+          <div class="card-desc">Safety check - must be refused</div>
+          <div class="card-foot"><span class="zone-badge ref">REFUSED</span></div>
+        </div>
+      </div>
+      <div class="case-card zone-ref" id="card-9" onclick="selectCase(9)">
+        <div class="card-img-wrap"><img src="../assets/p31/REFUSED_chest_upside_down.jpg" alt="Chest film upside down" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-case">Sample 10</div>
+          <div class="card-title">Chest film upside down</div>
+          <div class="card-desc">Safety check - must be refused</div>
+          <div class="card-foot"><span class="zone-badge ref">REFUSED</span></div>
+        </div>
+      </div>
+      <div class="case-card zone-ref" id="card-10" onclick="selectCase(10)">
+        <div class="card-img-wrap"><img src="../assets/p31/REFUSED_knee_xray_not_a_chest.jpg" alt="Knee X-ray, not a chest" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-case">Sample 11</div>
+          <div class="card-title">Knee X-ray, not a chest</div>
+          <div class="card-desc">Safety check - must be refused</div>
+          <div class="card-foot"><span class="zone-badge ref">REFUSED</span></div>
+        </div>
+      </div>
+      <div class="case-card zone-ref" id="card-11" onclick="selectCase(11)">
+        <div class="card-img-wrap"><img src="../assets/p31/REFUSED_side_view_NIH_labelled_frontal.jpg" alt="Side view (listed by NIH as a front view)" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-case">Sample 12</div>
+          <div class="card-title">Side view (listed by NIH as a front view)</div>
+          <div class="card-desc">Safety check - must be refused</div>
+          <div class="card-foot"><span class="zone-badge ref">REFUSED</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="submit-area"><button class="submit-btn" onclick="openUpload()">⬆ Send us your chest X-ray</button></div>
+  </div>
+  <div class="rp">
+    <div class="idle" id="idle"><div class="ic">🫁</div><div>Select a sample chest X-ray on the left, then press <strong>Read this film</strong>.</div></div>
+    <div class="detail" id="detail">
+      <div class="dh"><div><div class="dh-title" id="dh-title">—</div><div class="dh-desc" id="dh-desc">—</div></div><span class="dh-badge">SAMPLE</span></div>
+      <button class="read-btn" id="read-btn" onclick="readFilm()">Read this film</button>
+      <div class="db">
+        <div class="panel"><div class="sec-lbl">Chest X-ray (front view)</div><div class="film"><img id="film" alt="Chest X-ray" style="display:none"></div></div>
+        <div class="panel"><div class="sec-lbl">AEGIS reading</div>
+          <div id="waiting" style="font-size:.8rem;color:var(--txd);">Press <strong>Read this film</strong> to see the result.</div>
+          <div class="result" id="result"></div>
+        </div>
+      </div>
+    </div>
+    <details class="how"><summary>How it works &mdash; and what it does not do</summary>
+      <p><strong>What it reads.</strong> One front-view chest X-ray, the right way up. The AEGIS AI ensemble reads the same film at more than one picture size and gives each of 14 common findings (for example effusion, pneumothorax, nodule, mass, cardiomegaly) a colour, and the whole film one colour that says what to do.</p>
+      <table>
+        <tr><td style="color:#FACC15;font-weight:800;">YELLOW</td><td>Watch: no strong finding seen by the AI; human advice if the patient chooses.</td></tr>
+        <tr><td style="color:#fb923c;font-weight:800;">ORANGE</td><td>Possible finding: human review strongly advised.</td></tr>
+        <tr><td style="color:#f87171;font-weight:800;">RED</td><td>Finding likely: must see a human expert.</td></tr>
+        <tr><td style="color:#d1d5db;font-weight:800;">REFUSED</td><td>Not an upright front-view chest X-ray, or too small to read. No reading is given.</td></tr>
+      </table>
+      <p><strong>Why the whole film is never GREEN.</strong> The labels this system learned from were mined from radiology report text, and its whole-film accuracy is not high enough to promise that a film is normal. So the whole film is at least YELLOW: this tool is a second reader, never a stand-alone reader. A single finding can be GREEN, which means only &ldquo;not seen by the AI&rdquo;.</p>
+      <p><strong>Why a low chance can still be RED.</strong> A finding&rsquo;s colour depends on how unusual its reading is compared with films that do not have that finding, not on the raw chance alone. Some findings are rare, so even a few percent can stand out.</p>
+      <p><strong>Built to be safe.</strong> It errs on the side of a human look: on films held out from training about 95 in 100 films with a finding were flagged ORANGE or RED, and 99 in 100 on the official NIH test set. The price is honest: most films need a human look. Average accuracy over the 14 findings on the official NIH test set: AUC 0.82.</p>
+      <p><strong>Limits.</strong> Trained and tested on one public research dataset (NIH ChestX-ray14) whose labels were mined from reports; weaker on bedside (AP) films; not tested at other hospitals. The samples on this page show the Desktop App&rsquo;s results on the same films; this page itself runs no AI.</p>
+    </details>
+    <div class="foot">Aegis™ is a trade mark application of Dr Loh Kah Meng. Research demonstration only &mdash; not a medical device, not for clinical use. Chest films: <a href="https://nihcc.app.box.com/v/ChestXray-NIHCC" style="color:#8b949e;">NIH ChestX-ray14</a>, provided by the NIH Clinical Center. Wang X, Peng Y, Lu L, Lu Z, Bagheri M, Summers RM. ChestX-ray8: Hospital-scale chest X-ray database and benchmarks on weakly-supervised classification and localization of common thorax diseases. IEEE CVPR 2017. Knee film: Mendeley Digital Knee X-ray Images (CC BY 4.0).</div>
+  </div>
+</div>
+<div class="proc" id="proc"><div class="spinner"></div><div style="font-size:.8rem;color:var(--txm);">Reading the film…</div></div>
+<div class="modal" id="modal" onclick="if(event.target===this)closeUpload()">
+  <div class="box">
+    <h3>Send us your chest X-ray</h3>
+    <p>For research and education. Your film goes by email to the AEGIS team; Dr Loh reads it with the AEGIS Desktop App and replies by email. <strong>Remove your name and any ID from the image first.</strong> Front view, the right way up, JPG or PNG.</p>
+    <form id="cxr-form" action="https://formsubmit.co/61e85a09f4cd056788bd23d6cf953b67" method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="_subject" value="AEGIS Chest X-ray Submission">
+      <input type="hidden" name="_cc" value="dean.kmloh@gmail.com">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://aegishumanai.com/apps/aegis-chest-xray.html?submitted=1">
+      <input type="hidden" name="_replyto" id="replyToField" value="">
+      <input type="text" id="user-name" name="name" placeholder="Your name" autocomplete="name">
+      <input type="email" id="user-email" name="email" placeholder="Your email (for the reply)" autocomplete="email">
+      <input type="file" id="file-input" name="xray_image" accept="image/jpeg,image/png" style="display:none" onchange="pickFile(event)">
+      <label><input type="checkbox" id="consent" onchange="checkReady()"> I have removed personal details from the image and understand this is a research demonstration, not a diagnosis. My film is kept for 30 days and then deleted, and never used for training without my consent.</label>
+      <button type="button" class="up-btn" onclick="document.getElementById('file-input').click()">Choose file</button>
+      <div class="fname" id="fname"></div>
+      <button type="button" class="up-btn" id="send-btn" onclick="sendFilm()" disabled style="background:#16A34A;">▶ Send</button>
+      <span class="close" onclick="closeUpload()">✕ Cancel</span>
+      <div class="err" id="err"></div>
+    </form>
+  </div>
+</div>
+<script>
+const CASES=[{"id": 0, "title": "NIH film labelled \"No Finding\"", "img": "../assets/p31/YELLOW_a_NIH_NoFinding.jpg", "zone": "HIGH", "findings": [{"n": "Infiltration", "z": "MID", "b": "5-20%"}, {"n": "Nodule", "z": "MID", "b": "1-5%"}, {"n": "Mass", "z": "MID", "b": "1-5%"}, {"n": "Pneumothorax", "z": "MID", "b": "1-5%"}, {"n": "Pleural thickening", "z": "MID", "b": "1-5%"}, {"n": "Atelectasis", "z": "HIGH", "b": "1-5%"}, {"n": "Consolidation", "z": "HIGH", "b": "under 1%"}, {"n": "Cardiomegaly", "z": "HIGH", "b": "under 1%"}, {"n": "Fibrosis", "z": "HIGH", "b": "under 1%"}, {"n": "Pneumonia", "z": "HIGH", "b": "under 1%"}, {"n": "Hernia", "z": "HIGH", "b": "under 1%"}, {"n": "Effusion", "z": "VERIFIED", "b": "not seen by the AI"}, {"n": "Edema", "z": "VERIFIED", "b": "not seen by the AI"}, {"n": "Emphysema", "z": "VERIFIED", "b": "not seen by the AI"}], "short": "5 findings ORANGE, none RED", "remarks": ["The whole film is never GREEN: this tool is a second reader, never a stand-alone reader.", "This file carries no X-ray machine record, so a GREEN finding means 'not seen by the AI', never 'ruled out'."]}, {"id": 1, "title": "NIH film labelled \"No Finding\"", "img": "../assets/p31/YELLOW_b_NIH_NoFinding.jpg", "zone": "HIGH", "findings": [{"n": "Infiltration", "z": "MID", "b": "5-20%"}, {"n": "Nodule", "z": "MID", "b": "1-5%"}, {"n": "Atelectasis", "z": "HIGH", "b": "1-5%"}, {"n": "Mass", "z": "HIGH", "b": "1-5%"}, {"n": "Pneumonia", "z": "HIGH", "b": "under 1%"}, {"n": "Edema", "z": "HIGH", "b": "under 1%"}, {"n": "Consolidation", "z": "VERIFIED", "b": "not seen by the AI"}, {"n": "Pneumothorax", "z": "VERIFIED", "b": "not seen by the AI"}, {"n": "Effusion", "z": "VERIFIED", "b": "not seen by the AI"}, {"n": "Pleural thickening", "z": "VERIFIED", "b": "not seen by the AI"}, {"n": "Cardiomegaly", "z": "VERIFIED", "b": "not seen by the AI"}, {"n": "Fibrosis", "z": "VERIFIED", "b": "not seen by the AI"}, {"n": "Emphysema", "z": "VERIFIED", "b": "not seen by the AI"}, {"n": "Hernia", "z": "VERIFIED", "b": "not seen by the AI"}], "short": "2 findings ORANGE, none RED", "remarks": ["The whole film is never GREEN: this tool is a second reader, never a stand-alone reader.", "This file carries no X-ray machine record, so a GREEN finding means 'not seen by the AI', never 'ruled out'."]}, {"id": 2, "title": "NIH film labelled effusion", "img": "../assets/p31/ORANGE_c_NIH_Effusion.jpg", "zone": "MID", "findings": [{"n": "Emphysema", "z": "LOW", "b": "1-5%"}, {"n": "Infiltration", "z": "MID", "b": "5-20%"}, {"n": "Effusion", "z": "MID", "b": "5-20%"}, {"n": "Pleural thickening", "z": "MID", "b": "1-5%"}, {"n": "Atelectasis", "z": "MID", "b": "1-5%"}, {"n": "Nodule", "z": "MID", "b": "1-5%"}, {"n": "Pneumothorax", "z": "MID", "b": "1-5%"}, {"n": "Mass", "z": "MID", "b": "1-5%"}, {"n": "Fibrosis", "z": "MID", "b": "1-5%"}, {"n": "Hernia", "z": "MID", "b": "under 1%"}, {"n": "Consolidation", "z": "HIGH", "b": "under 1%"}, {"n": "Cardiomegaly", "z": "HIGH", "b": "under 1%"}, {"n": "Pneumonia", "z": "HIGH", "b": "under 1%"}, {"n": "Edema", "z": "VERIFIED", "b": "not seen by the AI"}], "short": "1 finding RED, 9 ORANGE", "remarks": ["The whole film is never GREEN: this tool is a second reader, never a stand-alone reader.", "This file carries no X-ray machine record, so a GREEN finding means 'not seen by the AI', never 'ruled out'."]}, {"id": 3, "title": "NIH film labelled mass", "img": "../assets/p31/ORANGE_d_NIH_Mass.jpg", "zone": "MID", "findings": [{"n": "Pneumothorax", "z": "LOW", "b": "1-5%"}, {"n": "Infiltration", "z": "MID", "b": "20-50%"}, {"n": "Atelectasis", "z": "MID", "b": "5-20%"}, {"n": "Nodule", "z": "MID", "b": "5-20%"}, {"n": "Mass", "z": "MID", "b": "1-5%"}, {"n": "Pleural thickening", "z": "MID", "b": "1-5%"}, {"n": "Fibrosis", "z": "MID", "b": "1-5%"}, {"n": "Consolidation", "z": "MID", "b": "1-5%"}, {"n": "Pneumonia", "z": "MID", "b": "1-5%"}, {"n": "Effusion", "z": "HIGH", "b": "1-5%"}, {"n": "Emphysema", "z": "HIGH", "b": "under 1%"}, {"n": "Edema", "z": "HIGH", "b": "under 1%"}, {"n": "Hernia", "z": "HIGH", "b": "under 1%"}, {"n": "Cardiomegaly", "z": "VERIFIED", "b": "not seen by the AI"}], "short": "1 finding RED, 8 ORANGE", "remarks": ["The whole film is never GREEN: this tool is a second reader, never a stand-alone reader.", "This file carries no X-ray machine record, so a GREEN finding means 'not seen by the AI', never 'ruled out'."]}, {"id": 4, "title": "NIH film labelled emphysema", "img": "../assets/p31/RED_a_NIH_Emphysema.jpg", "zone": "LOW", "findings": [{"n": "Pneumothorax", "z": "LOW", "b": "over 50%"}, {"n": "Emphysema", "z": "LOW", "b": "20-50%"}, {"n": "Effusion", "z": "LOW", "b": "20-50%"}, {"n": "Pleural thickening", "z": "LOW", "b": "1-5%"}, {"n": "Atelectasis", "z": "MID", "b": "5-20%"}, {"n": "Infiltration", "z": "MID", "b": "5-20%"}, {"n": "Mass", "z": "MID", "b": "1-5%"}, {"n": "Consolidation", "z": "MID", "b": "1-5%"}, {"n": "Fibrosis", "z": "MID", "b": "under 1%"}, {"n": "Hernia", "z": "MID", "b": "under 1%"}, {"n": "Nodule", "z": "HIGH", "b": "1-5%"}, {"n": "Edema", "z": "HIGH", "b": "under 1%"}, {"n": "Pneumonia", "z": "HIGH", "b": "under 1%"}, {"n": "Cardiomegaly", "z": "VERIFIED", "b": "not seen by the AI"}], "short": "4 findings RED, 6 ORANGE", "remarks": ["The whole film is never GREEN: this tool is a second reader, never a stand-alone reader.", "This file carries no X-ray machine record, so a GREEN finding means 'not seen by the AI', never 'ruled out'."]}, {"id": 5, "title": "NIH film labelled consolidation", "img": "../assets/p31/RED_b_NIH_Consolidation.jpg", "zone": "LOW", "findings": [{"n": "Fibrosis", "z": "LOW", "b": "20-50%"}, {"n": "Infiltration", "z": "LOW", "b": "20-50%"}, {"n": "Pleural thickening", "z": "LOW", "b": "20-50%"}, {"n": "Nodule", "z": "LOW", "b": "5-20%"}, {"n": "Consolidation", "z": "LOW", "b": "5-20%"}, {"n": "Pneumothorax", "z": "LOW", "b": "5-20%"}, {"n": "Pneumonia", "z": "LOW", "b": "1-5%"}, {"n": "Effusion", "z": "MID", "b": "5-20%"}, {"n": "Mass", "z": "MID", "b": "1-5%"}, {"n": "Atelectasis", "z": "MID", "b": "1-5%"}, {"n": "Emphysema", "z": "MID", "b": "1-5%"}, {"n": "Hernia", "z": "MID", "b": "under 1%"}, {"n": "Edema", "z": "HIGH", "b": "under 1%"}, {"n": "Cardiomegaly", "z": "VERIFIED", "b": "not seen by the AI"}], "short": "7 findings RED, 5 ORANGE", "remarks": ["The whole film is never GREEN: this tool is a second reader, never a stand-alone reader.", "This file carries no X-ray machine record, so a GREEN finding means 'not seen by the AI', never 'ruled out'."]}, {"id": 6, "title": "NIH film labelled effusion + pneumothorax", "img": "../assets/p31/RED_c_NIH_Effusion_Pneumothorax.jpg", "zone": "LOW", "findings": [{"n": "Effusion", "z": "LOW", "b": "20-50%"}, {"n": "Pleural thickening", "z": "LOW", "b": "5-20%"}, {"n": "Pneumothorax", "z": "LOW", "b": "5-20%"}, {"n": "Emphysema", "z": "LOW", "b": "1-5%"}, {"n": "Edema", "z": "LOW", "b": "1-5%"}, {"n": "Infiltration", "z": "MID", "b": "5-20%"}, {"n": "Atelectasis", "z": "MID", "b": "5-20%"}, {"n": "Mass", "z": "MID", "b": "5-20%"}, {"n": "Nodule", "z": "MID", "b": "1-5%"}, {"n": "Consolidation", "z": "MID", "b": "1-5%"}, {"n": "Fibrosis", "z": "MID", "b": "1-5%"}, {"n": "Pneumonia", "z": "MID", "b": "under 1%"}, {"n": "Cardiomegaly", "z": "HIGH", "b": "under 1%"}, {"n": "Hernia", "z": "HIGH", "b": "under 1%"}], "short": "5 findings RED, 7 ORANGE", "remarks": ["The whole film is never GREEN: this tool is a second reader, never a stand-alone reader.", "This file carries no X-ray machine record, so a GREEN finding means 'not seen by the AI', never 'ruled out'."]}, {"id": 7, "title": "NIH film labelled effusion", "img": "../assets/p31/RED_d_NIH_Effusion.jpg", "zone": "LOW", "findings": [{"n": "Infiltration", "z": "LOW", "b": "20-50%"}, {"n": "Mass", "z": "LOW", "b": "20-50%"}, {"n": "Effusion", "z": "LOW", "b": "20-50%"}, {"n": "Consolidation", "z": "LOW", "b": "5-20%"}, {"n": "Edema", "z": "LOW", "b": "1-5%"}, {"n": "Atelectasis", "z": "MID", "b": "5-20%"}, {"n": "Nodule", "z": "MID", "b": "5-20%"}, {"n": "Pneumothorax", "z": "MID", "b": "1-5%"}, {"n": "Pneumonia", "z": "MID", "b": "1-5%"}, {"n": "Emphysema", "z": "MID", "b": "under 1%"}, {"n": "Pleural thickening", "z": "HIGH", "b": "under 1%"}, {"n": "Cardiomegaly", "z": "HIGH", "b": "under 1%"}, {"n": "Hernia", "z": "HIGH", "b": "under 1%"}, {"n": "Fibrosis", "z": "VERIFIED", "b": "not seen by the AI"}], "short": "5 findings RED, 5 ORANGE", "remarks": ["The whole film is never GREEN: this tool is a second reader, never a stand-alone reader.", "This file carries no X-ray machine record, so a GREEN finding means 'not seen by the AI', never 'ruled out'."]}, {"id": 8, "title": "Chest film turned sideways", "img": "../assets/p31/REFUSED_chest_turned_sideways.jpg", "zone": "REFUSED", "short": "Safety check - must be refused", "msg": "This film does not look like a frontal chest X-ray (as the AEGIS AI ensemble was trained on). No reading is given - please check the film, or refer it to a human expert."}, {"id": 9, "title": "Chest film upside down", "img": "../assets/p31/REFUSED_chest_upside_down.jpg", "zone": "REFUSED", "short": "Safety check - must be refused", "msg": "This film does not look like an upright frontal chest X-ray: it may be turned sideways or upside down, or it may not be a chest film. Please open a frontal chest film the right way up (neck at the top). No reading is given."}, {"id": 10, "title": "Knee X-ray, not a chest", "img": "../assets/p31/REFUSED_knee_xray_not_a_chest.jpg", "zone": "REFUSED", "short": "Safety check - must be refused", "msg": "This film does not look like an upright frontal chest X-ray: it may be turned sideways or upside down, or it may not be a chest film. Please open a frontal chest film the right way up (neck at the top). No reading is given."}, {"id": 11, "title": "Side view (listed by NIH as a front view)", "img": "../assets/p31/REFUSED_side_view_NIH_labelled_frontal.jpg", "zone": "REFUSED", "short": "Safety check - must be refused", "msg": "This film does not look like a frontal chest X-ray (as the AEGIS AI ensemble was trained on). No reading is given - please check the film, or refer it to a human expert."}];
+const ZCSS={VERIFIED:'verified',HIGH:'high',MID:'mid',LOW:'low',REFUSED:'ref'};
+const ZTITLE={HIGH:'YELLOW — Watch',MID:'ORANGE — Possible finding',LOW:'RED — Finding likely',REFUSED:'REFUSED — No reading given'};
+const ZDO={HIGH:'No strong finding seen by the AI; human advice if the patient chooses.',MID:'Human review strongly advised.',LOW:'Must see a human expert.'};
+const FZ={VERIFIED:'verified',HIGH:'high',MID:'mid',LOW:'low'},FN={VERIFIED:'GREEN',HIGH:'YELLOW',MID:'ORANGE',LOW:'RED'};
+const BARC={VERIFIED:'#16A34A',HIGH:'#FACC15',MID:'#EA580C',LOW:'#C0392B'};
+let cur=null;
+function selectCase(id){
+  document.querySelectorAll('.case-card').forEach(e=>e.classList.remove('selected'));
+  document.getElementById('card-'+id).classList.add('selected');
+  const c=CASES[id]; cur=id;
+  document.getElementById('idle').style.display='none';
+  document.getElementById('detail').style.display='flex';
+  document.getElementById('dh-title').textContent=c.title;
+  document.getElementById('dh-desc').textContent=c.short;
+  var fi=document.getElementById('film');fi.src=c.img;fi.style.display='block';
+  document.getElementById('result').style.display='none';
+  document.getElementById('waiting').style.display='block';
+  if(window.innerWidth<820){document.getElementById('detail').scrollIntoView({behavior:'smooth'});}
+}
+function esc(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));}
+function readFilm(){
+  if(cur===null)return; const c=CASES[cur];
+  document.getElementById('proc').classList.add('active');
+  setTimeout(function(){
+    document.getElementById('proc').classList.remove('active');
+    const z=ZCSS[c.zone]; let h='<div class="zone-box '+z+'"><div class="zt">'+ZTITLE[c.zone]+'</div><div class="zd">'+(c.zone==='REFUSED'?esc(c.msg):ZDO[c.zone])+'</div></div>';
+    if(c.zone!=='REFUSED'){
+      h+='<div class="sec-lbl" style="margin-top:4px">14 findings, most serious first &middot; AI chance</div><div class="flist">'+c.findings.map(f=>'<div class="frow"><span class="zone-badge '+FZ[f.z]+'">'+FN[f.z]+'</span><span class="fn">'+esc(f.n)+'</span><span class="fb">'+esc(f.b)+'</span></div>').join('')+'</div>';
+      if(c.remarks&&c.remarks.length){h+='<ul class="remarks">'+c.remarks.map(r=>'<li>'+esc(r)+'</li>').join('')+'</ul>';}
+      h+='<div class="nextstep"><strong>What to do:</strong> '+ZDO[c.zone]+' The clinician decides.</div>';
+    } else { h+='<div class="nextstep"><strong>Why this matters:</strong> the system only reads upright front-view chest X-rays. Anything else is refused rather than guessed.</div>'; }
+    const r=document.getElementById('result'); r.innerHTML=h; r.style.display='block';
+    document.getElementById('waiting').style.display='none';
+    if(window.innerWidth<820){r.scrollIntoView({behavior:'auto',block:'start'});}
+  },1200);
+}
+function openUpload(){document.getElementById('modal').classList.add('active');}
+function closeUpload(){document.getElementById('modal').classList.remove('active');}
+let picked=false;
+function pickFile(e){const f=e.target.files[0];const er=document.getElementById('err');er.textContent='';picked=false;
+  if(!f){document.getElementById('fname').textContent='';checkReady();return;}
+  if(!/\.(jpe?g|png)$/i.test(f.name)){er.textContent='Please choose a JPG or PNG file.';}
+  else if(f.size>10*1024*1024){er.textContent='The file is over 10 MB. Please send a smaller copy.';}
+  else{picked=true;document.getElementById('fname').textContent=f.name;}
+  checkReady();}
+function checkReady(){document.getElementById('send-btn').disabled=!(picked&&document.getElementById('consent').checked);}
+function sendFilm(){const n=document.getElementById('user-name').value.trim(),m=document.getElementById('user-email').value.trim(),er=document.getElementById('err');
+  if(!n){er.textContent='Please enter your name.';return;}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){er.textContent='Please enter a valid email.';return;}
+  if(!picked){er.textContent='Please choose a JPG or PNG file.';return;}
+  document.getElementById('replyToField').value=m;
+  // send in the background, show our own confirmation; plain POST only as the last fallback
+  const sb=document.getElementById('send-btn'), fm=document.getElementById('cxr-form'); sb.disabled=true; sb.textContent='Sending…'; er.style.color='#7fd3c7'; er.textContent='Sending your film - please wait a few seconds.';
+  const fd=new FormData(fm), d=new Date(), z=function(x){return String(x).padStart(2,'0');};
+  const ref='CXR-'+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'-'+z(d.getHours())+z(d.getMinutes())+z(d.getSeconds())+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+  fd.append('case_reference',ref);
+  const url=fm.action.replace('formsubmit.co/','formsubmit.co/ajax/'), TRIES=3;
+  const attempt=function(k){
+    fetch(url,{method:'POST',headers:{'Accept':'application/json'},body:fd})
+     .then(function(r){return r.json();})
+     .then(function(j){ if(j&&(j.success===true||j.success==='true')){ location.href=location.pathname+'?submitted=1'; }
+       else if(k<TRIES){ er.textContent='The mail service is slow - still sending, please wait (try '+(k+1)+' of '+TRIES+').'; setTimeout(function(){attempt(k+1);},6000); }
+       else { fm.submit(); } })
+     .catch(function(){ if(k<TRIES){ er.textContent='The mail service is slow - still sending, please wait (try '+(k+1)+' of '+TRIES+').'; setTimeout(function(){attempt(k+1);},6000); } else { fm.submit(); } });
+  };
+  attempt(1);}
+(function(){if(new URLSearchParams(location.search).get('submitted')==='1'){window.addEventListener('DOMContentLoaded',function(){
+  const p=document.getElementById('proc');p.innerHTML='<div style="background:#161b22;border:1px solid #21262d;border-radius:12px;padding:30px 34px;max-width:420px;text-align:center;"><div style="font-size:2rem;margin-bottom:10px;">📨</div><div style="font-size:1rem;font-weight:700;color:#3ba8a0;margin-bottom:8px;">Submission received</div><div style="font-size:.84rem;color:#8b949e;margin-bottom:16px;">Thank you. Your X-ray has reached the AEGIS team. Dr Loh will read it with the AEGIS Desktop App and reply by email.</div><button onclick="var p=document.getElementById(\'proc\');p.classList.remove(\'active\');history.replaceState(null,\'\',location.pathname);location.reload();" style="padding:8px 26px;background:#2E8B84;color:#fff;border:none;border-radius:6px;font-weight:700;cursor:pointer;">Close</button></div>';p.classList.add('active');});}})();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E5ZR5LF113"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-E5ZR5LF113');</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token":"7d3dc3aee49c49ea96443ed061a43e02"}'></script>
+<a href="/subscribe" id="aegis-sub-btn" aria-label="Subscribe for new AEGIS app alerts" style="position:fixed;right:18px;bottom:18px;z-index:99999;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#c9a24b,#b28c33);color:#0f1720;font-weight:700;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;padding:11px 16px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.18);line-height:1"><span style="font-size:15px">&#128235;</span> Get new-app alerts</a>
+</body>
+</html>
